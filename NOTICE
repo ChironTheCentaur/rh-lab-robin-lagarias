@@ -1,0 +1,16 @@
+RobinLagarias (standalone package)
+Copyright 2026 Sky (GitHub: ChironTheCentaur)
+
+The original work in this package (FCRobinLagarias/, LeanClassics/, RobinLagarias.lean, check.py, AxiomAudit.lean,
+PlantedSorry.lean, controls/ except as stated below) is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The statements of `robin_criterion` and `lagarias_criterion` (FCRobinLagarias/Robin.lean, FCRobinLagarias/Lagarias.lean)
+are copied verbatim from google-deepmind/formal-conjectures (FormalConjectures/Paper/RiemannHypothesisEquivalents.lean,
+commit 9097e2f9, also copied whole as controls/fc_pin/RiemannHypothesisEquivalents@9097e2f9.lean), Copyright The
+Formal Conjectures Authors, licensed under the Apache License, Version 2.0.
+
+Robin1984/ is a subset of kimihiro64/Robin1984 (Apache-2.0, LICENSE.Robin1984) and PrimeNumberTheoremAnd/ is a subset
+of PrimeNumberTheoremAnd by its contributors (Apache-2.0, LICENSE.PrimeNumberTheoremAnd), both as ported to Lean
+v4.35.0 / Mathlib 56a005855ea1. They are not relicensed.
+
+Mathlib, LeanCert, LeanArchitect and the Lean toolchain packages are fetched at build time and are not included.
