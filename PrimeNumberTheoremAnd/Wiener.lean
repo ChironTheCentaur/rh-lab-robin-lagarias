@@ -15,6 +15,7 @@ public import Mathlib.Analysis.Convolution
 public import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 
 
+import PrimeNumberTheoremAnd.MediumPNT
 @[expose] public section
 
 set_option lang.lemmaCmd true

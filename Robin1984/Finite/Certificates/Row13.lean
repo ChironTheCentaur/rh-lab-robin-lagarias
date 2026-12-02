@@ -7,6 +7,7 @@ public import Robin1984.Finite.Certificates.PrimeBlocks01
 
 
 
+import Robin1984.Finite.Certificates.Row12
 /-!
 ## Provenance
 

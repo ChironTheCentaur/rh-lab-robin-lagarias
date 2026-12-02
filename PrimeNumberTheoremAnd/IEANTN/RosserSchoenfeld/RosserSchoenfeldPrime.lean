@@ -8,6 +8,7 @@ public import PrimeNumberTheoremAnd.IEANTN.PrimaryDefinitions
 public import PrimeNumberTheoremAnd.IEANTN.RosserSchoenfeld.RosserSchoenfeldPrime_tables
 
 
+import PrimeNumberTheoremAnd.Consequences
 @[expose] public section
 
 blueprint_comment /--

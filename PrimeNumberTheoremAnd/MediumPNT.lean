@@ -11,6 +11,7 @@ public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.NumberTheory.Chebyshev
 
 
+import PrimeNumberTheoremAnd.IEANTN.ZetaAppendix
 @[expose] public section
 
 set_option lang.lemmaCmd true
