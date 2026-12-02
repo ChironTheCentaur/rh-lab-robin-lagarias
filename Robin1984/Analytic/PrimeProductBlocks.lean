@@ -48,63 +48,191 @@ structure RobinPrimeProductBlock where
   denominator : Nat
   baseProduct : Nat
 
-def RobinPrimeTrial (n : Nat) : Prop :=
-  And (2 <= n) (forall d : Fin 318,
-    2 <= d.val -> d.val * d.val <= n -> Not (Dvd.dvd d.val n))
+/-- All primes ≤ 317 (since 318² = 101124 > 100000). -/
+def robinSmallPrimes : List Nat :=
+  [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79,
+   83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173,
+   179, 181, 191, 193, 197, 199, 211, 223, 227, 229, 233, 239, 241, 251, 257, 263, 269,
+   271, 277, 281, 283, 293, 307, 311, 313, 317]
 
-instance (n : Nat) : Decidable (RobinPrimeTrial n) :=
-  inferInstanceAs (Decidable (And _ _))
+def robinPrimeTrialList (n : Nat) : List Nat -> Bool
+  | [] => true
+  | p :: ps =>
+    if n < p * p then true
+    else if n % p == 0 then false
+    else robinPrimeTrialList n ps
 
-theorem robinPrimeTrial_iff {n : Nat} (hn : n <= 100000) :
-    RobinPrimeTrial n <-> Nat.Prime n := by
-  constructor
-  . intro h
-    apply Nat.prime_def_le_sqrt.mpr
-    refine And.intro h.1 ?_
-    intro d hd hds
-    have hs : Nat.sqrt n < 318 := Nat.sqrt_lt.mpr (by omega)
-    exact h.2 (Fin.mk d (lt_of_le_of_lt hds hs)) hd (Nat.le_sqrt.mp hds)
-  . intro h
-    refine And.intro h.two_le ?_
-    intro d hd hsq
-    exact (Nat.prime_def_le_sqrt.mp h).2 d.val hd (Nat.le_sqrt.mpr hsq)
+def robinIsPrimeBool (n : Nat) : Bool :=
+  if n < 2 then false else robinPrimeTrialList n robinSmallPrimes
 
-def robinPrimeBlockProductFast (start count : Nat) (f : Nat -> Nat) : Nat :=
-  (Finset.range count).prod (fun i => if RobinPrimeTrial (start + i) then f (start + i) else 1)
+private theorem robinSmallPrimes_sorted : robinSmallPrimes.Pairwise (· < ·) := by
+  decide
 
-theorem robinPrimeBlockProductFast_eq {start count : Nat}
-    (h : start + count <= 100000) (f : Nat -> Nat) :
-    robinPrimeBlockProductFast start count f = robinPrimeBlockProduct start count f := by
-  unfold robinPrimeBlockProductFast robinPrimeBlockProduct
-  apply Finset.prod_congr rfl
-  intro i hi
-  have hiLt := Finset.mem_range.mp hi
-  simp only [robinPrimeTrial_iff (by omega : start + i <= 100000)]
+private theorem robinSmallPrimes_ge_two : ∀ p ∈ robinSmallPrimes, 2 ≤ p := by
+  decide
+
+private def hasTinyFactor (n : Nat) : Bool :=
+  [2, 3, 5, 7, 11, 13, 17].any (fun p => p < n && n % p == 0)
+
+private def smallPrimesCoveredAux : Nat → Bool
+  | 0 => true
+  | k + 1 =>
+    ((k < 2) || (k ∈ robinSmallPrimes) || hasTinyFactor k) && smallPrimesCoveredAux k
+
+private theorem smallPrimesCoveredAux_true : smallPrimesCoveredAux 318 = true := by
+  decide +kernel
+
+private theorem smallPrimesCoveredAux_mem {m d : Nat}
+    (hm : smallPrimesCoveredAux m = true) (hd : d < m) :
+    d < 2 ∨ d ∈ robinSmallPrimes ∨ hasTinyFactor d = true := by
+  induction m with
+  | zero => omega
+  | succ k ih =>
+    unfold smallPrimesCoveredAux at hm
+    simp only [Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] at hm
+    by_cases hdk : d = k
+    · subst hdk
+      rcases hm.1 with (h1 | h2) | h3
+      · exact Or.inl h1
+      · exact Or.inr (Or.inl h2)
+      · exact Or.inr (Or.inr h3)
+    · exact ih hm.2 (by omega)
+
+private theorem robinSmallPrimes_complete {d : Nat} (hd : d < 318) (hp : Nat.Prime d) :
+    d ∈ robinSmallPrimes := by
+  rcases smallPrimesCoveredAux_mem smallPrimesCoveredAux_true hd with hlt | hmem | hfac
+  · have := hp.two_le; omega
+  · exact hmem
+  · unfold hasTinyFactor at hfac
+    simp only [List.any_eq_true, List.mem_cons, List.not_mem_nil, or_false,
+      Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at hfac
+    rcases hfac with ⟨p, hp_mem, hp_lt, hp_mod⟩
+    have hp2 : 2 ≤ p := by rcases hp_mem with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> omega
+    have hdvd : p ∣ d := Nat.dvd_of_mod_eq_zero hp_mod
+    rcases hp.eq_one_or_self_of_dvd p hdvd with rfl | rfl <;> omega
+
+private theorem robinPrimeTrialList_eq_true_iff (n : Nat) :
+    ∀ {ps : List Nat}, ps.Pairwise (· < ·) →
+      (robinPrimeTrialList n ps = true ↔ ∀ p ∈ ps, p * p ≤ n → ¬ (p ∣ n))
+  | [], _ => by simp [robinPrimeTrialList]
+  | p :: ps, hsort => by
+    have hp_lt : ∀ q ∈ ps, p < q := (List.pairwise_cons.mp hsort).1
+    have hps_sort : ps.Pairwise (· < ·) := (List.pairwise_cons.mp hsort).2
+    unfold robinPrimeTrialList
+    by_cases hlt : n < p * p
+    · rw [if_pos hlt]
+      simp only [true_iff, List.mem_cons, forall_eq_or_imp]
+      refine ⟨fun h => absurd h (Nat.not_le.mpr hlt), fun q hq hqle => ?_⟩
+      have hpq : p < q := hp_lt q hq
+      have hsq : p * p < q * q := Nat.mul_lt_mul_of_lt_of_lt hpq hpq
+      omega
+    · rw [if_neg hlt]
+      have hple : p * p ≤ n := Nat.not_lt.mp hlt
+      by_cases hdvd : n % p == 0
+      · rw [if_pos hdvd]
+        have hdiv : p ∣ n := Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp hdvd)
+        simp only [Bool.false_eq_true, false_iff, not_forall]
+        exact ⟨p, List.mem_cons_self, hple, fun h => h hdiv⟩
+      · rw [if_neg hdvd]
+        have hndiv : ¬ (p ∣ n) := fun h => hdvd (beq_iff_eq.mpr (Nat.mod_eq_zero_of_dvd h))
+        rw [robinPrimeTrialList_eq_true_iff n hps_sort]
+        simp only [List.mem_cons, forall_eq_or_imp]
+        exact ⟨fun h => ⟨fun _ => hndiv, h⟩, fun h => h.2⟩
+
+theorem robinIsPrimeBool_iff {n : Nat} (hn : n ≤ 100000) :
+    robinIsPrimeBool n = true ↔ Nat.Prime n := by
+  unfold robinIsPrimeBool
+  by_cases h2 : n < 2
+  · rw [if_pos h2]
+    simp only [Bool.false_eq_true, false_iff]
+    intro hp
+    have := hp.two_le
+    omega
+  · rw [if_neg h2, robinPrimeTrialList_eq_true_iff n robinSmallPrimes_sorted]
+    have hn2 : 2 ≤ n := Nat.not_lt.mp h2
+    constructor
+    · intro h
+      by_contra hnp
+      have hmin_prime : Nat.Prime n.minFac := Nat.minFac_prime (by omega)
+      have hmin_sq : n.minFac * n.minFac ≤ n := by
+        have := Nat.minFac_sq_le_self (by omega) hnp
+        simpa [sq] using this
+      have hmin_lt : n.minFac < 318 := by
+        by_contra hge
+        have h1 : 318 ≤ n.minFac := Nat.not_lt.mp hge
+        have h2 : 318 * 318 ≤ n.minFac * n.minFac := Nat.mul_le_mul h1 h1
+        omega
+      have hmem : n.minFac ∈ robinSmallPrimes :=
+        robinSmallPrimes_complete hmin_lt hmin_prime
+      exact h n.minFac hmem hmin_sq (Nat.minFac_dvd n)
+    · intro hp p hp_mem hpsq hdvd
+      have hp2 : 2 ≤ p := robinSmallPrimes_ge_two p hp_mem
+      have hlt_n : p < n := by
+        have h1 : p < p * p := lt_mul_of_one_lt_right (by omega) (by omega)
+        omega
+      rcases hp.eq_one_or_self_of_dvd p hdvd with rfl | rfl <;> omega
+
+def robinBlockTripleAux (start : Nat) : Nat → Nat → Nat → Nat → Nat × Nat × Nat
+  | 0, num, den, base => (num, den, base)
+  | k + 1, num, den, base =>
+    let p := start + k
+    if robinIsPrimeBool p then
+      robinBlockTripleAux start k ((p * p - 1) * num) ((p * (p - 1)) * den) (p * base)
+    else
+      robinBlockTripleAux start k num den base
+
+def robinBlockTriple (start count : Nat) : Nat × Nat × Nat :=
+  robinBlockTripleAux start count 1 1 1
+
+private theorem robinBlockTripleAux_eq (start : Nat) :
+    ∀ (k num den base : Nat), start + k ≤ 100000 →
+      robinBlockTripleAux start k num den base =
+        (robinPrimeBlockProduct start k (fun p => p ^ 2 - 1) * num,
+         robinPrimeBlockProduct start k (fun p => p * (p - 1)) * den,
+         robinPrimeBlockProduct start k (fun p => p) * base)
+  | 0, num, den, base, _ => by
+    simp [robinBlockTripleAux, robinPrimeBlockProduct]
+  | k + 1, num, den, base, hk => by
+    unfold robinBlockTripleAux
+    have hk_le : start + k ≤ 100000 := by omega
+    have hprime_iff : robinIsPrimeBool (start + k) = true ↔ Nat.Prime (start + k) :=
+      robinIsPrimeBool_iff hk_le
+    by_cases h : robinIsPrimeBool (start + k) = true
+    · rw [if_pos h, robinBlockTripleAux_eq start k _ _ _ hk_le]
+      have hp : Nat.Prime (start + k) := hprime_iff.mp h
+      simp only [robinPrimeBlockProduct, Finset.prod_range_succ, if_pos hp, sq, Nat.mul_assoc]
+    · rw [if_neg h, robinBlockTripleAux_eq start k _ _ _ hk_le]
+      have hnp : ¬ Nat.Prime (start + k) := fun hp => h (hprime_iff.mpr hp)
+      simp only [robinPrimeBlockProduct, Finset.prod_range_succ, if_neg hnp, mul_one]
 
 def RobinPrimeProductBlockChecks (b : RobinPrimeProductBlock) : Prop :=
   And (b.count <= 1024)
     (And (b.start + b.count <= 100000)
-    (And (robinPrimeBlockProductFast b.start b.count (fun p => p^2 - 1) = b.numerator)
-    (And (robinPrimeBlockProductFast b.start b.count (fun p => p * (p - 1)) = b.denominator)
-      (robinPrimeBlockProductFast b.start b.count (fun p => p) = b.baseProduct))))
+      (robinBlockTriple b.start b.count = (b.numerator, b.denominator, b.baseProduct)))
 
 instance (b : RobinPrimeProductBlock) : Decidable (RobinPrimeProductBlockChecks b) :=
-  inferInstanceAs (Decidable (And _ (And _ (And _ (And _ _)))))
+  inferInstanceAs (Decidable (And _ (And _ _)))
 
 theorem RobinPrimeProductBlockChecks.numerator_eq {b : RobinPrimeProductBlock}
     (h : RobinPrimeProductBlockChecks b) :
-    robinPrimeBlockProduct b.start b.count (fun p => p^2 - 1) = b.numerator :=
-  (robinPrimeBlockProductFast_eq h.2.1 _).symm.trans h.2.2.1
+    robinPrimeBlockProduct b.start b.count (fun p => p^2 - 1) = b.numerator := by
+  have heq := (robinBlockTripleAux_eq b.start b.count 1 1 1 h.2.1).symm.trans h.2.2
+  have hf := congrArg Prod.fst heq
+  simpa only [mul_one] using hf
 
 theorem RobinPrimeProductBlockChecks.denominator_eq {b : RobinPrimeProductBlock}
     (h : RobinPrimeProductBlockChecks b) :
-    robinPrimeBlockProduct b.start b.count (fun p => p * (p - 1)) = b.denominator :=
-  (robinPrimeBlockProductFast_eq h.2.1 _).symm.trans h.2.2.2.1
+    robinPrimeBlockProduct b.start b.count (fun p => p * (p - 1)) = b.denominator := by
+  have heq := (robinBlockTripleAux_eq b.start b.count 1 1 1 h.2.1).symm.trans h.2.2
+  have hf := congrArg (fun x => x.2.1) heq
+  simpa only [mul_one] using hf
 
 theorem RobinPrimeProductBlockChecks.baseProduct_eq {b : RobinPrimeProductBlock}
     (h : RobinPrimeProductBlockChecks b) :
-    robinPrimeBlockProduct b.start b.count (fun p => p) = b.baseProduct :=
-  (robinPrimeBlockProductFast_eq h.2.1 _).symm.trans h.2.2.2.2
+    robinPrimeBlockProduct b.start b.count (fun p => p) = b.baseProduct := by
+  have heq := (robinBlockTripleAux_eq b.start b.count 1 1 1 h.2.1).symm.trans h.2.2
+  have hf := congrArg (fun x => x.2.2) heq
+  simpa only [mul_one] using hf
 
 def RobinPrimeBlocksCover (lo hi : Nat) : List RobinPrimeProductBlock -> Prop
   | [] => lo = hi

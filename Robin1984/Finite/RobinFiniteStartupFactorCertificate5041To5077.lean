@@ -74,7 +74,6 @@ set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem startupFactorRows5041To5077_valid :
     StartupFactorRowsValid 5041 startupFactorRows5041To5077 := by
-  norm_num [startupFactorRows5041To5077, StartupFactorRowsValid, StartupFactorsValid,
-    startupFactorProduct, startupFactorSigma]
+  exact startupFactorRowsValid_of_bool (by decide +kernel)
 
 end Robin1984
