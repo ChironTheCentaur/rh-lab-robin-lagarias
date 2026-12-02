@@ -1,7 +1,12 @@
-import Robin1984.Analytic.EulerLower
-import Robin1984.Finite.FiniteLayerChecks
-import Robin1984.Finite.FinitePacketProducts
-import Robin1984.Finite.RobinFiniteStartupCATangent
+module
+
+public import Robin1984.Analytic.EulerLower
+public import Robin1984.Finite.FiniteLayerChecks
+public import Robin1984.Finite.FinitePacketProducts
+public import Robin1984.Finite.RobinFiniteStartupCATangent
+
+
+
 /-!
 ## Provenance
 
@@ -23,6 +28,8 @@ The soundness theorems translate each check to its real analytic statement and
 show that a checked row proves Robin's inequality for every `n > 5040` whose
 logarithm lies in that row.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

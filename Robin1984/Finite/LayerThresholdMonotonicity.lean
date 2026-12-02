@@ -1,4 +1,9 @@
-import Robin1984.Finite.CutoffIndex
+module
+
+public import Robin1984.Finite.CutoffIndex
+
+
+
 
 /-!
 ## Provenance
@@ -23,6 +28,8 @@ This file keeps that variational interpretation definitional and proves the
 finite optimizer/complementary-slackness facts without adding any analytic
 assumption.
 -/
+
+@[expose] public section
 
 namespace Robin1984.FiniteSupport
 

@@ -1,4 +1,9 @@
-import Robin1984.ColossallyAbundant.CAProfile
+module
+
+public import Robin1984.ColossallyAbundant.CAProfile
+
+
+
 /-!
 ## Provenance
 
@@ -14,6 +19,8 @@ import Robin1984.ColossallyAbundant.CAProfile
 The logarithmic margin of the actual exponent state is positive exactly when
 the integer satisfies Robin's inequality.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

@@ -1,5 +1,10 @@
-import Robin1984.NicolasLandau.LcmTransfer
-import Robin1984.NicolasLandau.NicolasLandauRightmostRay
+module
+
+public import Robin1984.NicolasLandau.LcmTransfer
+public import Robin1984.NicolasLandau.NicolasLandauRightmostRay
+
+
+
 /-!
 ## Provenance
 
@@ -16,6 +21,8 @@ This bridge composes the proved negative Nicolas-Landau excursion with the
 finite-product and `lcmUpto` transfer.  It introduces no additional analytic
 or arithmetic assumption.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

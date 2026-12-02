@@ -1,5 +1,10 @@
-import Robin1984.Equivalence.ExplicitLogBounds
-import Robin1984.Equivalence.PrimePowerFirstWeightBounds
+module
+
+public import Robin1984.Equivalence.ExplicitLogBounds
+public import Robin1984.Equivalence.PrimePowerFirstWeightBounds
+
+
+
 /-!
 ## Provenance
 
@@ -17,6 +22,8 @@ fractional powers appearing in the analytic error terms. The module also
 records the rational square-root and fourth-root bounds needed to compare all
 coefficients on one common scale.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

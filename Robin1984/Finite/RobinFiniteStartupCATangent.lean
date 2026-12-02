@@ -1,5 +1,10 @@
-import Mathlib.Analysis.Convex.SpecificFunctions.Basic
-import Robin1984.Finite.RobinTangentStartupComplete
+module
+
+public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+public import Robin1984.Finite.RobinTangentStartupComplete
+
+
+
 
 /-!
 ## Provenance
@@ -18,6 +23,8 @@ tangent.  After the substitution `y = log n`, the gap between the Robin bound
 and that tangent is concave, so its minimum on a closed interval occurs at an
 endpoint.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

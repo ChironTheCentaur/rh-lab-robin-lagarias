@@ -1,5 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.FrullaniIntegral
-import Robin1984.NicolasLandau.NicolasLandauComplexFrontier
+module
+
+public import Mathlib.Analysis.SpecialFunctions.FrullaniIntegral
+public import Robin1984.NicolasLandau.NicolasLandauComplexFrontier
+
+
+
 
 /-!
 ## Provenance
@@ -16,6 +21,8 @@ import Robin1984.NicolasLandau.NicolasLandauComplexFrontier
 This file identifies the analytic positive-tail moment-generating function
 with the complete filled Nicolas continuation and isolates the endpoint pole.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

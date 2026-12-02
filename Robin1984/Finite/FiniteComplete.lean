@@ -1,5 +1,10 @@
-import Robin1984.Finite.RobinFiniteStartupComplete
-import Robin1984.Finite.RobinTangentExplicitCutoff
+module
+
+public import Robin1984.Finite.RobinFiniteStartupComplete
+public import Robin1984.Finite.RobinTangentExplicitCutoff
+
+
+
 /-!
 ## Provenance
 
@@ -15,6 +20,8 @@ import Robin1984.Finite.RobinTangentExplicitCutoff
 Every integer is covered: the startup proof handles 5040 < n < 720720,
 and the certified tangent intervals handle 720720 <= n with log n < 74500.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

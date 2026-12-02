@@ -1,6 +1,11 @@
-import Robin1984.Analytic.PrimeCostLowerBound
-import Robin1984.Analytic.PrimeSquareAbelBound
-import Robin1984.Equivalence.LargeHeightExplicitBounds
+module
+
+public import Robin1984.Analytic.PrimeCostLowerBound
+public import Robin1984.Analytic.PrimeSquareAbelBound
+public import Robin1984.Equivalence.LargeHeightExplicitBounds
+
+
+
 /-!
 ## Provenance
 
@@ -18,6 +23,8 @@ logarithmic height `H >= 74500`. It combines the root geometry, logarithmic
 ratios, and the cancellation-aware complete prime-square block, then proves
 the explicit scalar lower bound consumed by the large-height comparison.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

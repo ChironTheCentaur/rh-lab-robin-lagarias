@@ -1,5 +1,10 @@
-import Mathlib.NumberTheory.ArithmeticFunction.Misc
-import Mathlib.NumberTheory.Harmonic.EulerMascheroni
+module
+
+public import Mathlib.NumberTheory.ArithmeticFunction.Misc
+public import Mathlib.NumberTheory.Harmonic.EulerMascheroni
+
+
+
 
 /-!
 ## Provenance
@@ -16,6 +21,8 @@ import Mathlib.NumberTheory.Harmonic.EulerMascheroni
 This module gives the divisor sum, Robin's pointwise inequality, and its
 quantified form above the exceptional cutoff `5040`.
 -/
+
+@[expose] public section
 
 namespace Robin1984.Core
 

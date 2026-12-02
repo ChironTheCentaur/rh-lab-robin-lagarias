@@ -1,5 +1,10 @@
-import Mathlib.NumberTheory.Chebyshev
-import Robin1984.NicolasLandau.WeightedGammaPairing
+module
+
+public import Mathlib.NumberTheory.Chebyshev
+public import Robin1984.NicolasLandau.WeightedGammaPairing
+
+
+
 
 /-!
 ## Provenance
@@ -18,6 +23,8 @@ cutoff weight. Their integrability and a summable norm bound justify exchanging
 the series and integral. The resulting identity reconstructs the weighted
 prime-power sum as the integral of `psi` against the same weight.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

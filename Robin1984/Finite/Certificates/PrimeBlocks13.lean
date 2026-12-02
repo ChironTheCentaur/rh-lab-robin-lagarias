@@ -1,4 +1,9 @@
-import Robin1984.Finite.Certificates.PrimeBlocks12
+module
+
+public import Robin1984.Analytic.PrimeProductBlocks
+
+
+
 
 /-!
 ## Provenance
@@ -19,6 +24,8 @@ The accompanying `decide +kernel` theorem checks its size and upper bound and
 recomputes all three products using the bounded primality test. This is the
 last block required by the final retained finite row.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

@@ -1,6 +1,11 @@
-import Robin1984.Equivalence.WeightedKernelBounds
-import Robin1984.NicolasLandau.WeightedPrimePowerTail
-import Robin1984.NicolasLandau.ZeroConstantBound
+module
+
+public import Robin1984.Equivalence.WeightedKernelBounds
+public import Robin1984.NicolasLandau.WeightedPrimePowerTail
+public import Robin1984.NicolasLandau.ZeroConstantBound
+
+
+
 /-!
 ## Provenance
 
@@ -18,6 +23,8 @@ all higher prime powers at the first Robin weight. Explicit comparisons valid
 from `x >= 20000` reduce the complete tail to a normalized scalar coefficient,
 which is then used in the large-height proof.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

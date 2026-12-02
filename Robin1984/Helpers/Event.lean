@@ -1,4 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+
+
+
 
 /-!
 ## Provenance
@@ -16,6 +21,8 @@ An event raises one prime exponent by one.  Its logarithmic gain and threshold
 give an exact finite representation of the fixed-parameter colossally
 abundant objective.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 /-- A marginal event `(p, j)` raises the exponent of `p` from `j - 1` to `j`. -/

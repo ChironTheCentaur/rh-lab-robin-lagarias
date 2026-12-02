@@ -1,6 +1,11 @@
-import PrimeNumberTheoremAnd.IEANTN.RosserSchoenfeld.RosserSchoenfeldPrime
-import Robin1984.Equivalence.OmegaScaleTransfer
-import Robin1984.NicolasLandau.NicolasFunction
+module
+
+public import PrimeNumberTheoremAnd.IEANTN.RosserSchoenfeld.RosserSchoenfeldPrime
+public import Robin1984.Equivalence.OmegaScaleTransfer
+public import Robin1984.NicolasLandau.NicolasFunction
+
+
+
 
 /-!
 ## Provenance
@@ -18,6 +23,8 @@ This file introduces the exact functions used in Nicolas 1983, Theorem 3(c).
 The negative oscillation is the sign used by the `lcmUpto` transfer to Robin's
 inequality.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

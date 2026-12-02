@@ -1,5 +1,10 @@
-import Robin1984.Helpers.Lyapunov
-import Robin1984.Mathlib.NumberTheory.Chebyshev.LcmSupport
+module
+
+public import Robin1984.Helpers.Lyapunov
+public import Robin1984.Mathlib.NumberTheory.Chebyshev.LcmSupport
+
+
+
 
 /-!
 ## Provenance
@@ -21,6 +26,8 @@ full lower-layer contribution and the exact prime-power correction is also an
 equality, so no prime in `(sqrt P, P]` is assigned exponent one by an auxiliary
 approximation.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

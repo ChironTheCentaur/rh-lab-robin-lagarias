@@ -1,4 +1,9 @@
-import Robin1984.NicolasLandau.WeightedPsiIntegral
+module
+
+public import Robin1984.NicolasLandau.WeightedPsiIntegral
+
+
+
 
 /-!
 ## Provenance
@@ -17,6 +22,8 @@ integrated norm. The module then interchanges the series and integral,
 evaluates the kernel sum logarithmically, and identifies the exact elementary
 correction term appearing in the weighted explicit formula.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

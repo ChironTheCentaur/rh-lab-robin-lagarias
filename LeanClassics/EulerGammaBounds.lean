@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+
 
 /-!
 # Two-sided bounds for the Euler–Mascheroni constant `γ` and for `e^γ`
@@ -20,6 +24,8 @@ Proof of the `γ` sandwich. With `y = 1/(2a + 1)`, Mathlib's `hasSum_log_one_add
 termwise bound `2y^(2k+1)/(2k+1) ≤ 2y^(2k+1)` gives `log(1 + 1/a) ≤ (1/a + 1/(a+1))/2`. So
 `H(n) − log(n + 1/2)` decreases and `H(n) − log n − 1/(2n)` increases; both tend to `γ`.
 -/
+
+@[expose] public section
 
 open Real Finset Filter Topology
 

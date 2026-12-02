@@ -1,5 +1,10 @@
-import Robin1984.NicolasLandau.WeightedEndpointArithmetic
-import Robin1984.NicolasLandau.WeightedEndpointZeros
+module
+
+public import Robin1984.NicolasLandau.WeightedEndpointArithmetic
+public import Robin1984.NicolasLandau.WeightedEndpointZeros
+
+
+
 /-!
 ## Provenance
 
@@ -17,6 +22,8 @@ positive-weight range. This module establishes the missing endpoint case
 `n = 1`, combines it with the existing result for `n >= 2`, and exposes the
 zero-sum correction identity and bounds uniformly for every positive `n`.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

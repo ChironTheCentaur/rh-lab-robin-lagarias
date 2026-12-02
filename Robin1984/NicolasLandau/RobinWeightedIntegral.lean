@@ -1,4 +1,9 @@
-import Robin1984.NicolasLandau.XiZeroConstant
+module
+
+public import Robin1984.NicolasLandau.XiZeroConstant
+
+
+
 
 /-!
 ## Provenance
@@ -16,6 +21,8 @@ This module formalizes the zero kernel used in Lemmas 1 and 2 of Robin 1984.
 The exponent is initially allowed to be complex; the critical-line estimate is
 then summable over the multiplicity-carrying xi divisor index.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

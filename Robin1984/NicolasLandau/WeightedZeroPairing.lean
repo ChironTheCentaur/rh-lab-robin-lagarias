@@ -1,4 +1,9 @@
-import Robin1984.NicolasLandau.WeightedMellin
+module
+
+public import Robin1984.NicolasLandau.WeightedMellin
+
+
+
 /-!
 ## Provenance
 
@@ -14,6 +19,8 @@ import Robin1984.NicolasLandau.WeightedMellin
 The regularizing constant in the Hadamard atom is retained until it cancels
 the lower cutoff endpoint.  No sum/integral interchange is asserted here.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

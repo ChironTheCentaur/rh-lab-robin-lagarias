@@ -1,4 +1,9 @@
-import Robin1984.Equivalence.RobinLemmaTwo
+module
+
+public import Robin1984.Equivalence.RobinLemmaTwo
+
+
+
 /-!
 ## Provenance
 
@@ -15,6 +20,8 @@ The substitution t=u^k carries the actual Robin weight to w_(kn)/k.
 Together with the proved Costa-Pereira inequalities this estimates the
 complete prime-power tail directly using Robin's proved J bounds.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

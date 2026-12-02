@@ -1,4 +1,9 @@
-import Robin1984.ColossallyAbundant.CAProfile
+module
+
+public import Robin1984.ColossallyAbundant.CAProfile
+
+
+
 /-!
 ## Provenance
 
@@ -18,6 +23,8 @@ logarithm of the abundancy ratio.  These exact identities retain every
 prime-power layer and are used when comparing `lcmUpto` with the Nicolas
 oscillation function.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

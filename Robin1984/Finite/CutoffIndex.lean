@@ -1,4 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+
+
+
 
 /-!
 ## Provenance
@@ -23,6 +28,8 @@ not made here.  The checked theorem uses an arbitrary positive threshold
 parameter `lambda`, so it can later be instantiated with the CA first-layer
 threshold.
 -/
+
+@[expose] public section
 
 namespace Robin1984.FiniteSupport
 

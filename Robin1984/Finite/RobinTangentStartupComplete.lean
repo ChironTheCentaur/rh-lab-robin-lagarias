@@ -1,5 +1,10 @@
-import Robin1984.Equivalence.RobinTangentTransfer
-import Robin1984.Finite.RobinTangentStartup
+module
+
+public import Robin1984.Equivalence.RobinTangentTransfer
+public import Robin1984.Finite.RobinTangentStartup
+
+
+
 /-!
 ## Provenance
 
@@ -15,6 +20,8 @@ import Robin1984.Finite.RobinTangentStartup
 This module propagates the eight certified boundary signs across the complete
 prime-power event packet and proves the classical CA startup pair.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

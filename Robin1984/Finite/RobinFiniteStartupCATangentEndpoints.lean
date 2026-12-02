@@ -1,4 +1,9 @@
-import Robin1984.Finite.RobinFiniteStartupCATangent
+module
+
+public import Robin1984.Finite.RobinFiniteStartupCATangent
+
+
+
 
 /-!
 ## Provenance
@@ -16,6 +21,8 @@ All transcendental comparisons in this module are reduced to rational Taylor
 bounds for `Real.exp`.  They certify the two endpoints used by the concavity
 theorem in `RobinFiniteStartupCATangent`.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

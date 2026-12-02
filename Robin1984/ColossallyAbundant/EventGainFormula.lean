@@ -1,5 +1,10 @@
-import Robin1984.Finite.CutoffIndex
-import Robin1984.Helpers.Event
+module
+
+public import Robin1984.Finite.CutoffIndex
+public import Robin1984.Helpers.Event
+
+
+
 /-!
 ## Provenance
 
@@ -15,6 +20,8 @@ import Robin1984.Helpers.Event
 The logarithmic gain stored by `Event` agrees exactly with the simplified
 fixed-layer expression used by the finite threshold certificates.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

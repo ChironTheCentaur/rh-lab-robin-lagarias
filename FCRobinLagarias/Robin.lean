@@ -1,5 +1,9 @@
-import LeanClassics.FCRHDefs
-import Robin1984.Equivalence.Equivalence
+module
+
+public import LeanClassics.FCRHDefs
+public import Robin1984.Equivalence.Equivalence
+
+
 
 /-!
 # formal-conjectures' `robin_criterion`, proved for its exact statement
@@ -20,6 +24,8 @@ file adds only the bridge from Robin1984's `NativeRobinInequalityAll` (`sigmaOne
 (`σ 1 n`, `n > 5040`); the two are definitionally equal. Not proved here: `robin_criterion_rhs` (no hypothesis), which
 is equivalent to RH (only available as RESTS_ON_GRH, `problems/rests_on_grh`).
 -/
+
+@[expose] public section
 
 namespace LeanClassics.FCRH
 

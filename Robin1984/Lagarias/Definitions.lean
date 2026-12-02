@@ -1,6 +1,11 @@
-import Mathlib.NumberTheory.ArithmeticFunction.Misc
-import Mathlib.NumberTheory.Harmonic.Defs
-import Mathlib.NumberTheory.LSeries.RiemannZeta
+module
+
+public import Mathlib.NumberTheory.ArithmeticFunction.Misc
+public import Mathlib.NumberTheory.Harmonic.Defs
+public import Mathlib.NumberTheory.LSeries.RiemannZeta
+
+
+
 
 /-!
 ## Provenance
@@ -19,6 +24,8 @@ import Mathlib.NumberTheory.LSeries.RiemannZeta
 This is the project-local statement corresponding to Problem E in Lagarias
 (2001).
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

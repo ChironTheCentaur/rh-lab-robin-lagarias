@@ -1,4 +1,9 @@
-import Robin1984.Finite.RobinTangentStartupComplete
+module
+
+public import Robin1984.Finite.RobinTangentStartupComplete
+
+
+
 /-!
 ## Provenance
 
@@ -15,6 +20,8 @@ Using the certified startup packet, this module proves that Robin on a
 finite startup interval plus Robin on every later tangent CA support is exactly
 Robin on all integers above `5040`.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

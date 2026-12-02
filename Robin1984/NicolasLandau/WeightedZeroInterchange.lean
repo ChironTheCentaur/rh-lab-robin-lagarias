@@ -1,5 +1,10 @@
-import PrimeNumberTheoremAnd.IEANTN.RobinXiZeroSummability
-import Robin1984.NicolasLandau.WeightedZeroPairing
+module
+
+public import PrimeNumberTheoremAnd.IEANTN.RobinXiZeroSummability
+public import Robin1984.NicolasLandau.WeightedZeroPairing
+
+
+
 
 /-!
 ## Provenance
@@ -16,6 +21,8 @@ import Robin1984.NicolasLandau.WeightedZeroPairing
 Fractional inverse moments are used only for the interchange.  Robin's final
 zero estimate continues to use the exact inverse-square sum.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

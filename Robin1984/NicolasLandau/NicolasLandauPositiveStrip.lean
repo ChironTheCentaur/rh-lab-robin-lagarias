@@ -1,6 +1,11 @@
-import Robin1984.Analytic.RiemannZetaRealNonzero
-import Robin1984.NicolasLandau.NicolasLandauCompactBlock
-import Robin1984.NicolasLandau.NicolasLandauFrontier
+module
+
+public import Robin1984.Analytic.RiemannZetaRealNonzero
+public import Robin1984.NicolasLandau.NicolasLandauCompactBlock
+public import Robin1984.NicolasLandau.NicolasLandauFrontier
+
+
+
 /-!
 ## Provenance
 
@@ -16,6 +21,8 @@ import Robin1984.NicolasLandau.NicolasLandauFrontier
 This file promotes the pointwise positive-real zero-free result to the local
 uniform neighborhoods needed to integrate the filled Nicolas shift kernel.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

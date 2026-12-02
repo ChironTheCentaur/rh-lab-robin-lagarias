@@ -1,4 +1,9 @@
-import Robin1984.ColossallyAbundant.RobinLogMargin
+module
+
+public import Robin1984.ColossallyAbundant.RobinLogMargin
+
+
+
 /-!
 ## Provenance
 
@@ -15,6 +20,8 @@ These statements quantify over arbitrary actual exponent states at actual
 first-layer frontiers.  A maximizer for the tangent colossally abundant
 objective transfers Robin's inequality back to the original integer.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

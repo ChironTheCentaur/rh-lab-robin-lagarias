@@ -1,5 +1,10 @@
-import Mathlib.NumberTheory.Harmonic.EulerMascheroni
-import Robin1984.Finite.FiniteLogCertificate
+module
+
+public import Mathlib.NumberTheory.Harmonic.EulerMascheroni
+public import Robin1984.Finite.FiniteLogCertificate
+
+
+
 
 /-!
 ## Provenance
@@ -16,6 +21,8 @@ import Robin1984.Finite.FiniteLogCertificate
 The trapezoidal correction gives a monotone lower sequence with error of
 order 1/n^2, so a small exact harmonic sum suffices for finite Robin bounds.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

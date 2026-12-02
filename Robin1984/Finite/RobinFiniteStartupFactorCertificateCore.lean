@@ -1,4 +1,9 @@
-import Robin1984.Arithmetic.Definitions
+module
+
+public import Robin1984.Arithmetic.Definitions
+
+
+
 
 /-!
 ## Provenance
@@ -16,6 +21,8 @@ A row records a prime-power factorization.  Pairwise coprimality is checked
 against the complete remaining product, so multiplicativity of `sigma` proves
 the represented divisor sum with no divisor enumeration.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

@@ -1,4 +1,9 @@
-import Robin1984.NicolasLandau.NicolasLandauPositiveTail
+module
+
+public import Robin1984.NicolasLandau.NicolasLandauPositiveTail
+
+
+
 /-!
 ## Provenance
 
@@ -15,6 +20,8 @@ This module proves the analytic continuation of the remaining parameter block
 `0 < u <= 1`.  The noncompact block `u > 1` is already analytic in the
 imported module.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

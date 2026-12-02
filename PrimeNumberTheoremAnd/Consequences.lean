@@ -1,9 +1,16 @@
-import Architect
-import Mathlib.NumberTheory.Harmonic.Bounds
-import PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Log.Basic
-import PrimeNumberTheoremAnd.Defs
-import PrimeNumberTheoremAnd.Wiener
+module
 
+public import Architect
+public import Mathlib.NumberTheory.Harmonic.Bounds
+public import Mathlib.Algebra.Order.Floor.Semifield
+public import Mathlib.Algebra.Order.Floor.Ring
+public import PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import PrimeNumberTheoremAnd.Defs
+public import PrimeNumberTheoremAnd.Wiener
+
+
+
+@[expose] public section
 
 set_option lang.lemmaCmd true
 
@@ -892,7 +899,7 @@ theorem pi_alt : ∃ c : ℝ → ℝ, c =o[atTop] (fun _ ↦ (1 : ℝ)) ∧
     obtain rfl|hx := eq_or_ne x 1
     · simp
     obtain rfl|hx := eq_or_ne x (-1 : ℝ)
-    · simp
+    · simp [Real.log_neg_eq_log]
       norm_num
     have : log x ≠ 0 := by simp_all
     field

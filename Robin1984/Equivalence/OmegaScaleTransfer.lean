@@ -1,4 +1,9 @@
-import Robin1984.Mathlib.Analysis.Asymptotics.Omega
+module
+
+public import Robin1984.Mathlib.Analysis.Asymptotics.Omega
+
+
+
 
 /-!
 ## Provenance
@@ -15,6 +20,8 @@ import Robin1984.Mathlib.Analysis.Asymptotics.Omega
 Compatibility declarations for the project-independent one-sided Omega API
 maintained in the Mathlib candidate layer.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

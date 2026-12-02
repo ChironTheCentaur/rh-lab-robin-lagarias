@@ -1,1 +1,4 @@
-import FCRobinLagarias
+module
+
+public import FCRobinLagarias
+

@@ -1,5 +1,10 @@
-import PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Gamma.DigammaSeries
-import Robin1984.NicolasLandau.WeightedZeroInterchange
+module
+
+public import PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Gamma.DigammaSeries
+public import Robin1984.NicolasLandau.WeightedZeroInterchange
+
+
+
 
 /-!
 ## Provenance
@@ -15,6 +20,8 @@ import Robin1984.NicolasLandau.WeightedZeroInterchange
 
 The digamma series is paired with the same cutoff test used for the xi zeros.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

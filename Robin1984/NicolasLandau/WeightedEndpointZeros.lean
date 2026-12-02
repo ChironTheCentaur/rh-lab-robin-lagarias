@@ -1,5 +1,10 @@
-import Robin1984.NicolasLandau.WeightedEndpoint
-import Robin1984.NicolasLandau.WeightedExplicitFormula
+module
+
+public import Robin1984.NicolasLandau.WeightedEndpoint
+public import Robin1984.NicolasLandau.WeightedExplicitFormula
+
+
+
 /-!
 ## Provenance
 
@@ -17,6 +22,8 @@ inverse-square xi-zero sum. Summability of the integrated norms justifies
 interchanging the complete multiplicity-counted zero series with the endpoint
 integral, yielding the reweighted zero-sum identity at `n = 1`.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

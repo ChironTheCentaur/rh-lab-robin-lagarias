@@ -1,5 +1,10 @@
-import Mathlib.Analysis.MellinInversion
-import Robin1984.NicolasLandau.RobinWeightedIntegral
+module
+
+public import Mathlib.Analysis.MellinInversion
+public import Robin1984.NicolasLandau.RobinWeightedIntegral
+
+
+
 
 /-!
 ## Provenance
@@ -16,6 +21,8 @@ import Robin1984.NicolasLandau.RobinWeightedIntegral
 The cutoff is continuous: the constant lower block and the logarithmic upper
 tail agree at `x`.  Its Mellin transform is exactly `robinZeroKernel n s x / s`.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

@@ -1,4 +1,9 @@
-import Robin1984.Equivalence.PrimePowerFirstWeightBounds
+module
+
+public import Robin1984.Equivalence.PrimePowerFirstWeightBounds
+
+
+
 /-!
 ## Provenance
 
@@ -14,6 +19,8 @@ import Robin1984.Equivalence.PrimePowerFirstWeightBounds
 These estimates supply the prime-square Abel integral. All root families and
 their arithmetic errors are included before comparing scalar coefficients.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

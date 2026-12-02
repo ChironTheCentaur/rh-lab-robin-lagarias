@@ -1,4 +1,9 @@
-import Robin1984.Mathlib.Probability.Moments.MGFAnalyticContinuation
+module
+
+public import Robin1984.Mathlib.Probability.Moments.MGFAnalyticContinuation
+
+
+
 
 /-!
 ## Provenance
@@ -15,6 +20,8 @@ import Robin1984.Mathlib.Probability.Moments.MGFAnalyticContinuation
 Compatibility declarations for the project-independent Landau transform
 lemmas maintained in the Mathlib candidate layer.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

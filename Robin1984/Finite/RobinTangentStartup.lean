@@ -1,6 +1,11 @@
-import Mathlib.Tactic.NormNum.Prime
-import Robin1984.ColossallyAbundant.CAProfile
-import Robin1984.Helpers.FirstLayerThreshold
+module
+
+public import Mathlib.Tactic.NormNum.Prime
+public import Robin1984.ColossallyAbundant.CAProfile
+public import Robin1984.Helpers.FirstLayerThreshold
+
+
+
 /-!
 ## Provenance
 
@@ -16,6 +21,8 @@ import Robin1984.Helpers.FirstLayerThreshold
 This module isolates the finite `5040 -> 55440` transition used by the exact
 Robin-equivalent coverage theorem.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

@@ -1,6 +1,11 @@
-import Mathlib.NumberTheory.LSeries.SumCoeff
-import Robin1984.Mathlib.NumberTheory.LSeries.RiemannZetaReal
-import Robin1984.NicolasLandau.NicolasOscillation
+module
+
+public import Mathlib.NumberTheory.LSeries.SumCoeff
+public import Robin1984.Mathlib.NumberTheory.LSeries.RiemannZetaReal
+public import Robin1984.NicolasLandau.NicolasOscillation
+
+
+
 
 /-!
 ## Provenance
@@ -17,6 +22,8 @@ import Robin1984.NicolasLandau.NicolasOscillation
 This module develops the Mellin and complex-analytic continuation used in the
 Landau argument for Nicolas's negative oscillation.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

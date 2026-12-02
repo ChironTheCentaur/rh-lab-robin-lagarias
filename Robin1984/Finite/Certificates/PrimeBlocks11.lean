@@ -1,4 +1,9 @@
-import Robin1984.Finite.Certificates.PrimeBlocks10
+module
+
+public import Robin1984.Analytic.PrimeProductBlocks
+
+
+
 
 /-!
 ## Provenance
@@ -21,6 +26,8 @@ upper bound and recomputes all three products using the bounded primality
 test. The verified blocks are later concatenated to supply the first-layer
 products for the largest finite row.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

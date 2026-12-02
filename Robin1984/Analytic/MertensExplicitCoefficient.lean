@@ -1,5 +1,10 @@
-import Robin1984.Equivalence.LargeHeightExplicitBounds
-import Robin1984.NicolasLandau.MertensWeightedBound
+module
+
+public import Robin1984.Equivalence.LargeHeightExplicitBounds
+public import Robin1984.NicolasLandau.MertensWeightedBound
+
+
+
 /-!
 ## Provenance
 
@@ -17,6 +22,8 @@ rewritten as a sum of the explicit psi error and prime-power contributions.
 The final theorem proves the uniform rational bound `113 / 50` used in the
 large-height Robin estimate.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

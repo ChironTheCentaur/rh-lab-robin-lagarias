@@ -1,4 +1,9 @@
-import Robin1984.Arithmetic.Definitions
+module
+
+public import Robin1984.Arithmetic.Definitions
+
+
+
 
 /-!
 ## Provenance
@@ -16,6 +21,8 @@ This module collects the elementary arithmetic and logarithmic comparisons
 used throughout the finite, colossally abundant, and analytic parts of the
 formalization.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

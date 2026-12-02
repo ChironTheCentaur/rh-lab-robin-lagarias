@@ -1,5 +1,10 @@
-import Robin1984.NicolasLandau.WeightedExplicitFormula
-import Robin1984.NicolasLandau.WeightedTrivialCorrection
+module
+
+public import Robin1984.NicolasLandau.WeightedExplicitFormula
+public import Robin1984.NicolasLandau.WeightedTrivialCorrection
+
+
+
 /-!
 ## Provenance
 
@@ -17,6 +22,8 @@ the result through the weighted explicit formula. The main identity expresses
 the integral as the complete nontrivial-zero contribution plus the exact pole,
 archimedean, and trivial-zero corrections, and defines its real scalar form.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

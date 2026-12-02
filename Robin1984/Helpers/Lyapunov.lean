@@ -1,5 +1,10 @@
-import Mathlib.NumberTheory.Harmonic.EulerMascheroni
-import Robin1984.Helpers.Event
+module
+
+public import Mathlib.NumberTheory.Harmonic.EulerMascheroni
+public import Robin1984.Helpers.Event
+
+
+
 
 /-!
 ## Provenance
@@ -18,6 +23,8 @@ and event support of a prime-power packet. This module defines the zero state,
 packet application, total event mass and gain, and the Lyapunov potential used
 to compare successive colossally abundant states.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 /-- A finite CA-state summary, using logarithms to avoid huge integer products. -/

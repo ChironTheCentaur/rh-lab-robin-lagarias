@@ -1,4 +1,9 @@
-import Robin1984.Finite.FinitePacketProducts
+module
+
+public import Robin1984.Finite.FinitePacketProducts
+
+
+
 
 /-!
 ## Provenance
@@ -16,6 +21,8 @@ Each numeric block contains at most 1024 integers. The symbolic concatenation
 lemma carries the complete prime product to the endpoint without re-running
 one monolithic primality computation over the entire prefix.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

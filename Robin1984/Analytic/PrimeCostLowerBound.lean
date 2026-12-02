@@ -1,4 +1,9 @@
-import Mathlib.NumberTheory.Chebyshev
+module
+
+public import Mathlib.NumberTheory.Chebyshev
+
+
+
 
 /-!
 ## Provenance
@@ -17,6 +22,8 @@ moves. Summing that comparison over the complete prime support gives a lower
 bound for the minimum cost of the exponent budget; no selected-prime subset is
 discarded.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

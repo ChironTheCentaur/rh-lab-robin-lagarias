@@ -1,8 +1,14 @@
-import Architect
-import Mathlib.MeasureTheory.Measure.Stieltjes
-import PrimeNumberTheoremAnd.MediumPNT
-import PrimeNumberTheoremAnd.IEANTN.SecondaryDefinitions
-import PrimeNumberTheoremAnd.IEANTN.RosserSchoenfeld.RosserSchoenfeldPrime_tables
+module
+
+public import Architect
+public import Mathlib.MeasureTheory.Measure.Stieltjes
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+public import PrimeNumberTheoremAnd.MediumPNT
+public import PrimeNumberTheoremAnd.IEANTN.PrimaryDefinitions
+public import PrimeNumberTheoremAnd.IEANTN.RosserSchoenfeld.RosserSchoenfeldPrime_tables
+
+
+@[expose] public section
 
 blueprint_comment /--
 \section{The prime number bounds of Rosser and Schoenfeld}\label{rs-prime-sec}
@@ -1023,10 +1029,5 @@ theorem mertens_first_theorem' :
 
 
 
-@[blueprint
-  "rs-psi-upper"
-  (title := "RS Theorem 12")
-  (statement := /-- We have $\psi(x) < c_0 x$ for all $x>0$. -/)]
-theorem theorem_12 {x : ℝ} (hx : 0 < x) : ψ x < c₀ * x := by sorry  -- labkit:allow-sorry upstream PNT+ placeholder, same in fork f8f58c74 and upstream 127b50e3; no audited name uses it
 
 end RS_prime

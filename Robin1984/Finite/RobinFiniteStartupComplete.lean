@@ -1,5 +1,10 @@
-import Robin1984.Finite.RobinFiniteStartupCATangent7560
-import Robin1984.Finite.RobinFiniteStartupFactorCertificateLengths
+module
+
+public import Robin1984.Finite.RobinFiniteStartupCATangent7560
+public import Robin1984.Finite.RobinFiniteStartupFactorCertificateLengths
+
+
+
 /-!
 ## Provenance
 
@@ -16,6 +21,8 @@ The exact factor certificates cover `5041 <= n < 7560`.  The common CA
 tangent covers `7560 <= n < 720720`.  Together they prove Robin's inequality
 throughout the finite startup interval.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

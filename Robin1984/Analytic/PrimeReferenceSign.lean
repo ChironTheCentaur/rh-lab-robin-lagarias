@@ -1,5 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Tactic.Positivity
+
+
+
 
 /-!
 ## Provenance
@@ -16,6 +21,8 @@ import Mathlib.Tactic.Positivity
 The finite prime sum is maximized at its sign threshold. This compares two
 entire prime sums and retains the exact theta endpoint at the original cutoff.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

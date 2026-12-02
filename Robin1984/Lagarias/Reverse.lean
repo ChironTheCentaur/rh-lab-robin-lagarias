@@ -1,5 +1,10 @@
-import Robin1984.Lagarias.Upper
-import Robin1984.NicolasLandau.NicolasLandauRobinBridge
+module
+
+public import Robin1984.Lagarias.Upper
+public import Robin1984.NicolasLandau.NicolasLandauRobinBridge
+
+
+
 
 /-!
 ## Provenance
@@ -14,6 +19,8 @@ import Robin1984.NicolasLandau.NicolasLandauRobinBridge
 -/
 
 /-! # The converse Lagarias implication -/
+
+@[expose] public section
 
 namespace Robin1984
 

@@ -1,7 +1,12 @@
-import Mathlib.Tactic.NormNum.GCD
-import Mathlib.Tactic.NormNum.Parity
-import Robin1984.Finite.Certificates.AllRows
-import Robin1984.Finite.RobinFiniteStartupFactorCertificateCore
+module
+
+public import Mathlib.Tactic.NormNum.GCD
+public import Mathlib.Tactic.NormNum.Parity
+public import Robin1984.Finite.Certificates.AllRows
+public import Robin1984.Finite.RobinFiniteStartupFactorCertificateCore
+
+
+
 
 /-!
 ## Provenance
@@ -20,6 +25,8 @@ through 5076. The validity theorem checks the primality and coprimality data,
 reconstructs each integer, and proves the exact integer inequality
 `35 * sigma(n) <= 127 * n` throughout this half-open range.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

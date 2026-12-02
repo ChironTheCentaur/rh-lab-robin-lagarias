@@ -1,6 +1,11 @@
-import Robin1984.ColossallyAbundant.CAProfile
-import Robin1984.Equivalence.ExponentProxyBound
-import Robin1984.NicolasLandau.MertensWeightedBound
+module
+
+public import Robin1984.ColossallyAbundant.CAProfile
+public import Robin1984.Equivalence.ExponentProxyBound
+public import Robin1984.NicolasLandau.MertensWeightedBound
+
+
+
 /-!
 ## Provenance
 
@@ -18,6 +23,8 @@ Mertens term minus an exponent-dependent cost. Summing over the actual
 factorization first yields an exact-support proxy; extending to the complete
 prime universe produces the prime-cost inequality used at large height.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

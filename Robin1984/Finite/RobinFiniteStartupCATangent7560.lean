@@ -1,4 +1,9 @@
-import Robin1984.Finite.RobinFiniteStartupCATangentEndpoints
+module
+
+public import Robin1984.Finite.RobinFiniteStartupCATangentEndpoints
+
+
+
 /-!
 ## Provenance
 
@@ -15,6 +20,8 @@ The lower endpoint is sharpened from `10080` to `7560`.  This leaves the
 finite arithmetic interval `5041 <= n < 7560`, where the exact factor
 certificate uses the sharp bound `35 * sigma n <= 127 * n`.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

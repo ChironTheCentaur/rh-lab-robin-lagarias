@@ -1,6 +1,11 @@
-import Robin1984.Analytic.MertensExplicitCoefficient
-import Robin1984.Analytic.PrimeCostExplicitCoefficient
-import Robin1984.Equivalence.AbundancyExponentBound
+module
+
+public import Robin1984.Analytic.MertensExplicitCoefficient
+public import Robin1984.Analytic.PrimeCostExplicitCoefficient
+public import Robin1984.Equivalence.AbundancyExponentBound
+
+
+
 /-!
 ## Provenance
 
@@ -18,6 +23,8 @@ logarithmic Robin margin below zero whenever `log n >= 74500`. The final
 theorem converts that strict margin estimate into Robin's inequality for every
 integer in the large-height range.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

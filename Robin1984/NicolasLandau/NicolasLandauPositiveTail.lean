@@ -1,7 +1,12 @@
-import Mathlib.Analysis.Complex.Schwarz
-import Mathlib.Probability.Moments.Basic
-import Mathlib.Probability.Moments.IntegrableExpMul
-import Robin1984.NicolasLandau.NicolasLandau
+module
+
+public import Mathlib.Analysis.Complex.Schwarz
+public import Mathlib.Probability.Moments.Basic
+public import Mathlib.Probability.Moments.IntegrableExpMul
+public import Robin1984.NicolasLandau.NicolasLandau
+
+
+
 
 /-!
 ## Provenance
@@ -19,6 +24,8 @@ This file specializes the strict positive-transform principle to the exact
 tail `nicolasJ x + x ^ (-b)`.  The logarithmic coordinate turns its Mellin
 transform into an ordinary moment-generating function.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

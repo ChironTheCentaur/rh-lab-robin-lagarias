@@ -1,6 +1,11 @@
-import Mathlib.Analysis.PSeries
-import Mathlib.NumberTheory.Chebyshev
-import Robin1984.ColossallyAbundant.CAProfile
+module
+
+public import Mathlib.Analysis.PSeries
+public import Mathlib.NumberTheory.Chebyshev
+public import Robin1984.ColossallyAbundant.CAProfile
+
+
+
 
 /-!
 ## Provenance
@@ -19,6 +24,8 @@ For a terminal factorization packet `n`, the lower-layer quotient above
 module exposes that representation so the marginal gain and the contributions
 from completed lower layers can be estimated tower by tower.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

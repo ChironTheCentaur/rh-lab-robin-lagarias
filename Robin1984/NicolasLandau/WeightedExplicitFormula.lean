@@ -1,5 +1,10 @@
-import Robin1984.NicolasLandau.WeightedGammaPairing
-import Robin1984.NicolasLandau.XiLogDerivative
+module
+
+public import Robin1984.NicolasLandau.WeightedGammaPairing
+public import Robin1984.NicolasLandau.XiLogDerivative
+
+
+
 /-!
 ## Provenance
 
@@ -14,6 +19,8 @@ import Robin1984.NicolasLandau.XiLogDerivative
 
 Every infinite sum is integrated with a proved summable norm majorant.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

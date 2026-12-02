@@ -1,5 +1,10 @@
-import Robin1984.Finite.FiniteLogScale
-import Robin1984.Finite.FiniteTangent
+module
+
+public import Robin1984.Finite.FiniteLogScale
+public import Robin1984.Finite.FiniteTangent
+
+
+
 /-!
 ## Provenance
 
@@ -23,6 +28,8 @@ corresponding real inequalities. `RobinLayerChecks` packages these checks for
 all cutoffs in a row, and its soundness theorem proves the complete sign
 conditions needed by the finite-box reduction.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

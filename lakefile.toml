@@ -16,13 +16,11 @@ name = "LeanArchitect"
 git = "https://github.com/hanwenzhu/LeanArchitect.git"
 rev = "9f3bb53916b9d6fa05b7777389e1844f82b1c9a6"
 
-[[require]]
-name = "leancert"
-git = "https://github.com/alerad/leancert.git"
-rev = "d3e7f686eb6bfdcbb987eeb931c0bab953e8f43e"
-
 # Every module of the closure is a build target (globs), not only those the root reaches.
 [[lean_lib]]
 name = "RobinLagarias"
 roots = ["RobinLagarias"]
 globs = ["RobinLagarias", "FCRobinLagarias", "FCRobinLagarias.+", "LeanClassics.+", "PrimeNumberTheoremAnd.+", "Robin1984.+"]
+
+[[lean_lib]]
+name = "Palomar"

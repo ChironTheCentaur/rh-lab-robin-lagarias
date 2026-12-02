@@ -1,4 +1,8 @@
-import PrimeNumberTheoremAnd.Mathlib.NumberTheory.LSeries.RiemannXiDivisorZeros
+module
+
+public import PrimeNumberTheoremAnd.Mathlib.NumberTheory.LSeries.RiemannXiDivisorZeros
+
+
 
 /-!
 # Absolute fractional moments of the multiplicity-counted xi divisor
@@ -7,6 +11,8 @@ These moments justify integration of the Hadamard series against the
 continuous cutoff Mellin test.  They are not substituted for the sharper
 inverse-square moment in Robin's final estimate.
 -/
+
+@[expose] public section
 
 noncomputable section
 

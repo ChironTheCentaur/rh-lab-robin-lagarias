@@ -1,5 +1,45 @@
-import Robin1984.Finite.Certificates.Row35
-import Robin1984.Finite.FiniteCover
+module
+
+public import Robin1984.Finite.Certificates.Row00
+public import Robin1984.Finite.Certificates.Row01
+public import Robin1984.Finite.Certificates.Row02
+public import Robin1984.Finite.Certificates.Row03
+public import Robin1984.Finite.Certificates.Row04
+public import Robin1984.Finite.Certificates.Row05
+public import Robin1984.Finite.Certificates.Row06
+public import Robin1984.Finite.Certificates.Row07
+public import Robin1984.Finite.Certificates.Row08
+public import Robin1984.Finite.Certificates.Row09
+public import Robin1984.Finite.Certificates.Row10
+public import Robin1984.Finite.Certificates.Row11
+public import Robin1984.Finite.Certificates.Row12
+public import Robin1984.Finite.Certificates.Row13
+public import Robin1984.Finite.Certificates.Row14
+public import Robin1984.Finite.Certificates.Row15
+public import Robin1984.Finite.Certificates.Row16
+public import Robin1984.Finite.Certificates.Row17
+public import Robin1984.Finite.Certificates.Row18
+public import Robin1984.Finite.Certificates.Row19
+public import Robin1984.Finite.Certificates.Row20
+public import Robin1984.Finite.Certificates.Row21
+public import Robin1984.Finite.Certificates.Row22
+public import Robin1984.Finite.Certificates.Row23
+public import Robin1984.Finite.Certificates.Row24
+public import Robin1984.Finite.Certificates.Row25
+public import Robin1984.Finite.Certificates.Row26
+public import Robin1984.Finite.Certificates.Row27
+public import Robin1984.Finite.Certificates.Row28
+public import Robin1984.Finite.Certificates.Row29
+public import Robin1984.Finite.Certificates.Row30
+public import Robin1984.Finite.Certificates.Row31
+public import Robin1984.Finite.Certificates.Row32
+public import Robin1984.Finite.Certificates.Row33
+public import Robin1984.Finite.Certificates.Row34
+public import Robin1984.Finite.Certificates.Row35
+public import Robin1984.Finite.FiniteCover
+
+
+
 /-!
 ## Provenance
 
@@ -21,6 +61,8 @@ their endpoints form a gap-free chain from `336 / 25` through
 This is the aggregate certificate consumed by the finite-range proof of
 Robin's inequality.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

@@ -1,5 +1,10 @@
-import Mathlib.NumberTheory.Harmonic.EulerMascheroni
-import Robin1984.Mathlib.NumberTheory.Chebyshev.MertensProduct
+module
+
+public import Mathlib.NumberTheory.Harmonic.EulerMascheroni
+public import Robin1984.Mathlib.NumberTheory.Chebyshev.MertensProduct
+
+
+
 
 /-!
 ## Provenance
@@ -17,6 +22,8 @@ This is the source-exact arithmetic function in Nicolas 1983, Theorem 3(c),
 and Nicolas 2012, equation (1.9).  It is also the oscillating main term used
 in Robin 1984, Section 4.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

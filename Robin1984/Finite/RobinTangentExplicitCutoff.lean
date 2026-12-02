@@ -1,4 +1,9 @@
-import Robin1984.Equivalence.RobinTangentCoverageEquivalence
+module
+
+public import Robin1984.Equivalence.RobinTangentCoverageEquivalence
+
+
+
 /-!
 ## Provenance
 
@@ -14,6 +19,8 @@ import Robin1984.Equivalence.RobinTangentCoverageEquivalence
 The endpoint `720720` is large enough for the Robin frontier cutoff to lie
 strictly below the certified `5040 -> 55440` CA transition parameter.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

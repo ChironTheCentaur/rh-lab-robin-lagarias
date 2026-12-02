@@ -1,4 +1,9 @@
-import Robin1984.Mathlib.MeasureTheory.Integral.IntervalIntegral.TailReweight
+module
+
+public import Robin1984.Mathlib.MeasureTheory.Integral.IntervalIntegral.TailReweight
+
+
+
 
 /-!
 ## Provenance
@@ -15,6 +20,8 @@ import Robin1984.Mathlib.MeasureTheory.Integral.IntervalIntegral.TailReweight
 Compatibility declarations for the project-independent complete-tail Fubini
 identity maintained in the Mathlib candidate layer.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

@@ -1,5 +1,13 @@
-import Robin1984.Finite.Certificates.PrimeBlocks02
-import Robin1984.Finite.Certificates.Row13
+module
+
+public import Robin1984.Finite.FiniteRowCertificate
+public import Robin1984.Equivalence.ReducedProductChecks
+public import Robin1984.Finite.Certificates.PrimeBlocks00
+public import Robin1984.Finite.Certificates.PrimeBlocks01
+public import Robin1984.Finite.Certificates.PrimeBlocks02
+
+
+
 /-!
 ## Provenance
 
@@ -22,6 +30,8 @@ conditions required by `RobinFiniteRowChecks`, using kernel decisions for the
 generated exact arithmetic. The resulting soundness theorem proves Robin's
 inequality whenever `log n` lies in this interval.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

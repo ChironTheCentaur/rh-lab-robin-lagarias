@@ -1,4 +1,9 @@
-import Robin1984.Finite.FiniteRowCertificate
+module
+
+public import Robin1984.Finite.FiniteRowCertificate
+
+
+
 /-!
 ## Provenance
 
@@ -21,6 +26,8 @@ log-height. `nativeRobinInequality_of_finite_cover` then applies that row's
 soundness theorem to prove Robin's inequality for any `n > 5040` whose
 `log n` lies in the covered range.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

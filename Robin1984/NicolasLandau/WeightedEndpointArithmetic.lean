@@ -1,6 +1,11 @@
-import Robin1984.NicolasLandau.NicolasOscillation
-import Robin1984.NicolasLandau.WeightedEndpoint
-import Robin1984.NicolasLandau.WeightedPsiError
+module
+
+public import Robin1984.NicolasLandau.NicolasOscillation
+public import Robin1984.NicolasLandau.WeightedEndpoint
+public import Robin1984.NicolasLandau.WeightedPsiError
+
+
+
 /-!
 ## Provenance
 
@@ -17,6 +22,8 @@ The Nicolas tail's integrability uses the proved unconditional MediumPNT
 through RS_prime.integrableOn_deriv_inv_div_log. It does not use the
 unproved Rosser-Schoenfeld theorem_12.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

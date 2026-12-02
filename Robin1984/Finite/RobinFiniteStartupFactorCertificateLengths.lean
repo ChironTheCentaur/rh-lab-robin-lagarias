@@ -1,4 +1,9 @@
-import Robin1984.Finite.RobinFiniteStartupFactorCertificate7125To7560
+module
+
+public import Robin1984.Finite.RobinFiniteStartupFactorCertificate7125To7560
+
+
+
 /-!
 ## Provenance
 
@@ -16,6 +21,8 @@ factor table: 36, 1024, 1024, and 435. Together with their starting values,
 the lengths show that the four tables meet without gaps and cover precisely
 the integer interval `[5041, 7560)`.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

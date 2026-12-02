@@ -1,5 +1,10 @@
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.NumberTheory.Harmonic.EulerMascheroni
+module
+
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.NumberTheory.Harmonic.EulerMascheroni
+
+
+
 
 /-!
 ## Provenance
@@ -16,6 +21,8 @@ import Mathlib.NumberTheory.Harmonic.EulerMascheroni
 All finite calculations are rational kernel-checked calculations. The
 infinite Euler constant is bounded using its proved upper harmonic sequence.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

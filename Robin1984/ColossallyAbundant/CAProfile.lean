@@ -1,8 +1,13 @@
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.NumberTheory.Harmonic.Bounds
-import Robin1984.Arithmetic.RobinBounds
-import Robin1984.Helpers.Lyapunov
+module
+
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.NumberTheory.Harmonic.Bounds
+public import Robin1984.Arithmetic.RobinBounds
+public import Robin1984.Helpers.Lyapunov
+
+
+
 /-!
 ## Provenance
 
@@ -20,6 +25,8 @@ for the marginal-event objective.  The resulting event packet is exactly the
 canonical threshold prefix, and its logarithmic mass and gain recover
 `log n` and `log (sigma(n) / n)`.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 /-- Reduced marginal weight for the CA Lagrangian at cutoff `lambda`. -/

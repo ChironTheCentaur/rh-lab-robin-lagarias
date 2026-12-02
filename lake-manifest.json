@@ -27,18 +27,6 @@
    "configFile": "lakefile.lean"
   },
   {
-   "url": "https://github.com/alerad/leancert.git",
-   "type": "git",
-   "subDir": null,
-   "scope": "",
-   "rev": "d3e7f686eb6bfdcbb987eeb931c0bab953e8f43e",
-   "name": "leancert",
-   "manifestFile": "lake-manifest.json",
-   "inputRev": "d3e7f686eb6bfdcbb987eeb931c0bab953e8f43e",
-   "inherited": false,
-   "configFile": "lakefile.toml"
-  },
-  {
    "url": "https://github.com/leanprover-community/plausible",
    "type": "git",
    "subDir": null,

@@ -1,4 +1,9 @@
-import Robin1984.NicolasLandau.RobinWeightedIntegral
+module
+
+public import Robin1984.NicolasLandau.RobinWeightedIntegral
+
+
+
 
 /-!
 ## Provenance
@@ -17,6 +22,8 @@ related by a recurrence to Robin's zero kernel. Explicit upper and lower
 bounds at exponents `1 / 2` and `1 / 3`, for weights one and two, supply the
 kernel estimates used in the prime-power error analysis.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

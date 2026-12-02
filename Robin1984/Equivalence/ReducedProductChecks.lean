@@ -1,5 +1,10 @@
-import Robin1984.Analytic.PrimeProductBlocks
-import Robin1984.Finite.FiniteRowCertificate
+module
+
+public import Robin1984.Analytic.PrimeProductBlocks
+public import Robin1984.Finite.FiniteRowCertificate
+
+
+
 /-!
 ## Provenance
 
@@ -21,6 +26,8 @@ row product check from exact numerator, denominator, and base products.
 `of_first_layer_blocks` obtains the same result by concatenating bounded
 prime-product blocks, which is the form used by the largest finite row.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

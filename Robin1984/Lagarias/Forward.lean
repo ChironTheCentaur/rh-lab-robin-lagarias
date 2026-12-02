@@ -1,5 +1,10 @@
-import Robin1984.Equivalence.Equivalence
-import Robin1984.Lagarias.Elementary
+module
+
+public import Robin1984.Equivalence.Equivalence
+public import Robin1984.Lagarias.Elementary
+
+
+
 
 /-!
 ## Provenance
@@ -13,6 +18,8 @@ import Robin1984.Lagarias.Elementary
 -/
 
 /-! # The forward Lagarias implication outside the finite certificate -/
+
+@[expose] public section
 
 namespace Robin1984
 

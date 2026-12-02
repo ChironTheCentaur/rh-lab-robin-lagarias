@@ -1,4 +1,9 @@
-import Robin1984.NicolasLandau.LandauMellinPrinciple
+module
+
+public import Robin1984.NicolasLandau.LandauMellinPrinciple
+
+
+
 
 /-!
 ## Provenance
@@ -17,6 +22,8 @@ point at which its analytic continuation remains regular.  The proof keeps
 the complete integrability set and uses its supremum; no local crossing is
 mistaken for the global conclusion.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

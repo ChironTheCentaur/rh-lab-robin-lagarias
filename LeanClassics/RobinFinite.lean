@@ -1,7 +1,11 @@
-import LeanClassics.RobinFiniteA
-import LeanClassics.RobinFiniteB
-import LeanClassics.RobinFiniteC
-import LeanClassics.RobinFiniteD
+module
+
+public import LeanClassics.RobinFiniteA
+public import LeanClassics.RobinFiniteB
+public import LeanClassics.RobinFiniteC
+public import LeanClassics.RobinFiniteD
+
+
 
 /-!
 # Robin's and Lagarias' inequalities for `n ≤ 5040`
@@ -21,6 +25,8 @@ import LeanClassics.RobinFiniteD
 
 This file does not prove Robin's criterion (`RobinStatement ↔ RH`) or Lagarias' criterion.
 -/
+
+@[expose] public section
 
 open Real Finset LeanClassics.EulerGammaBounds LeanClassics.Robin LeanClassics.RobinCheck
 open ArithmeticFunction (sigma)

@@ -1,7 +1,12 @@
-import Mathlib.NumberTheory.PrimeCounting
-import Robin1984.ColossallyAbundant.CAProfile
-import Robin1984.ColossallyAbundant.EventGainFormula
-import Robin1984.Finite.LayerThresholdMonotonicity
+module
+
+public import Mathlib.NumberTheory.PrimeCounting
+public import Robin1984.ColossallyAbundant.CAProfile
+public import Robin1984.ColossallyAbundant.EventGainFormula
+public import Robin1984.Finite.LayerThresholdMonotonicity
+
+
+
 /-!
 ## Provenance
 
@@ -19,6 +24,8 @@ slope. Two boundary signs per layer, and one final-layer sign, control all
 primes and all exponents. The conclusion bounds the objective of every
 integer, not merely the integers used to select the slope.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

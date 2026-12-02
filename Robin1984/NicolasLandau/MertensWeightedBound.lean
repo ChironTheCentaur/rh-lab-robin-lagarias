@@ -1,4 +1,9 @@
-import Robin1984.Equivalence.PrimePowerFirstWeightBounds
+module
+
+public import Robin1984.Equivalence.PrimePowerFirstWeightBounds
+
+
+
 /-!
 ## Provenance
 
@@ -14,6 +19,8 @@ import Robin1984.Equivalence.PrimePowerFirstWeightBounds
 The omitted logarithmic prime-power series has the favorable sign. The
 complete theta tail is then replaced by the proved psi and prime-power bounds.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

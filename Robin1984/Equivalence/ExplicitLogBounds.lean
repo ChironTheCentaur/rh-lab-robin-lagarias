@@ -1,4 +1,9 @@
-import Robin1984.NicolasLandau.ZeroConstantBound
+module
+
+public import Robin1984.NicolasLandau.ZeroConstantBound
+
+
+
 
 /-!
 ## Provenance
@@ -17,6 +22,8 @@ This module proves the rational enclosures for `log 2`, `log 10`,
 All transcendental inputs are discharged by proved Mathlib inequalities and
 exact rational arithmetic.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

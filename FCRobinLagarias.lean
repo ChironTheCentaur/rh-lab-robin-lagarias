@@ -1,2 +1,5 @@
-import FCRobinLagarias.Robin
-import FCRobinLagarias.Lagarias
+module
+
+public import FCRobinLagarias.Robin
+public import FCRobinLagarias.Lagarias
+

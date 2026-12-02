@@ -1,4 +1,9 @@
-import PrimeNumberTheoremAnd.Mathlib.NumberTheory.LSeries.RiemannXiDivisorZeros
+module
+
+public import PrimeNumberTheoremAnd.Mathlib.NumberTheory.LSeries.RiemannXiDivisorZeros
+
+
+
 
 /-!
 ## Provenance
@@ -15,6 +20,8 @@ import PrimeNumberTheoremAnd.Mathlib.NumberTheory.LSeries.RiemannXiDivisorZeros
 The xi divisor index records every zero with its analytic multiplicity.  This
 module converts each indexed xi zero to a nontrivial zeta zero and applies RH.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

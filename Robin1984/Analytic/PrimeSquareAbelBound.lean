@@ -1,5 +1,10 @@
-import Robin1984.Analytic.PrimePowerSecondWeightBounds
-import Robin1984.Finite.PrimeSquareAbel
+module
+
+public import Robin1984.Analytic.PrimePowerSecondWeightBounds
+public import Robin1984.Finite.PrimeSquareAbel
+
+
+
 /-!
 ## Provenance
 
@@ -17,6 +22,8 @@ integrals. Bounds for the zero kernel then identify the second Robin weight
 with the prime-square tail kernel. The final theorems retain the endpoint
 cancellation and give the lower bound for the complete prime-square block.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

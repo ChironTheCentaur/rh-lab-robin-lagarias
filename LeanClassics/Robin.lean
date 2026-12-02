@@ -1,4 +1,8 @@
-import LeanClassics.EulerGammaBounds
+module
+
+public import LeanClassics.EulerGammaBounds
+
+
 
 /-!
 # Robin's inequality: statements, the 26 small exceptions, Lagarias' form, three prime factors
@@ -28,6 +32,8 @@ Numerics: `γ` and `e^γ` from `EulerGammaBounds`; `log 2`, `log 3`, `log 5` fro
 `log_two_lt_d9` etc.; `log 7` and `log log n` from partial sums of `−log(1 − x)` with an explicit
 tail (`log_le_log_add_series`). `σ` of a 7-smooth number from multiplicativity (`sigma_smooth`).
 -/
+
+@[expose] public section
 
 open Real Finset LeanClassics.EulerGammaBounds
 open ArithmeticFunction (sigma isMultiplicative_sigma sigma_one_apply_prime_pow)

@@ -1,6 +1,11 @@
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Robin1984.Helpers.Event
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Robin1984.Helpers.Event
+
+
+
 
 /-!
 ## Provenance
@@ -18,6 +23,8 @@ This module treats the first-layer gain and threshold as real functions of the
 prime scale, proves their derivative formulas, and establishes the threshold's
 monotonic decrease.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

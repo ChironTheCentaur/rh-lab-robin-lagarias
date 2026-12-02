@@ -1,5 +1,10 @@
-import Robin1984.Finite.PrimeLogAbelSummation
-import Robin1984.Mathlib.NumberTheory.Chebyshev.PrimeSquareAbel
+module
+
+public import Robin1984.Finite.PrimeLogAbelSummation
+public import Robin1984.Mathlib.NumberTheory.Chebyshev.PrimeSquareAbel
+
+
+
 
 /-!
 ## Provenance
@@ -23,6 +28,8 @@ theta(P_2)/sqrt(P)
 The numerical lower bound starts by controlling `sum q^-2` with Abel
 summation.  This file proves the corresponding finite identity.
 -/
+
+@[expose] public section
 
 namespace Robin1984.FiniteSupport
 

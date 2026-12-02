@@ -1,4 +1,9 @@
-import Robin1984.Lagarias.Elementary
+module
+
+public import Robin1984.Lagarias.Elementary
+
+
+
 
 /-!
 ## Provenance
@@ -12,6 +17,8 @@ import Robin1984.Lagarias.Elementary
 -/
 
 /-! # The elementary upper estimate in Lagarias' converse -/
+
+@[expose] public section
 
 namespace Robin1984
 

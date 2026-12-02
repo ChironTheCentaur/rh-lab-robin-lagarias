@@ -1,4 +1,8 @@
-import LeanClassics.Robin
+module
+
+public import LeanClassics.Robin
+
+
 
 /-!
 # A kernel-checkable certificate for Robin's inequality on an interval
@@ -21,6 +25,8 @@ The finite check of Robin's inequality up to `5759` is split into chunks (`Robin
 Each chunk lemma proves its `chunkOK … = true` by `decide +kernel`: the kernel evaluates the
 recursion. No `native_decide`, so no axiom beyond the three standard ones.
 -/
+
+@[expose] public section
 
 open Real Finset LeanClassics.EulerGammaBounds
 open ArithmeticFunction (sigma)

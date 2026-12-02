@@ -1,4 +1,9 @@
-import Robin1984.Finite.FiniteLogCertificate
+module
+
+public import Robin1984.Finite.FiniteLogCertificate
+
+
+
 
 /-!
 ## Provenance
@@ -20,6 +25,8 @@ argument, and keep the result in exact rational arithmetic.
 `robin_log_scaled_bounds` proves that the two computed rationals enclose the
 real value `Real.log q` whenever `2^k <= q`.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

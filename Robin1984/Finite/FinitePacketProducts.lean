@@ -1,4 +1,9 @@
-import Robin1984.Finite.FiniteTangent
+module
+
+public import Robin1984.Finite.FiniteTangent
+
+
+
 /-!
 ## Provenance
 
@@ -16,6 +21,8 @@ cost of every event in a finite packet. The main identities turn a sum of real
 event weights into logarithms of these exact natural-number products, and
 specialize the construction to the layer box determined by a cutoff list.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

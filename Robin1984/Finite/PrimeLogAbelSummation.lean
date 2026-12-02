@@ -1,4 +1,9 @@
-import Robin1984.Mathlib.NumberTheory.Chebyshev.PrimeLogAbel
+module
+
+public import Robin1984.Mathlib.NumberTheory.Chebyshev.PrimeLogAbel
+
+
+
 
 /-!
 ## Provenance
@@ -16,6 +21,8 @@ The partial sums of the prime-log coefficient are Chebyshev's theta function.
 This identifies the coefficient sequence needed to specialize Mathlib's Abel
 summation theorem.
 -/
+
+@[expose] public section
 
 namespace Robin1984.FiniteSupport
 

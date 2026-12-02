@@ -1,4 +1,9 @@
-import Robin1984.NicolasLandau.NicolasLandauPositiveStrip
+module
+
+public import Robin1984.NicolasLandau.NicolasLandauPositiveStrip
+
+
+
 
 /-!
 ## Provenance
@@ -15,6 +20,8 @@ import Robin1984.NicolasLandau.NicolasLandauPositiveStrip
 This file transports the proved real convergence frontier to the complex
 moment-generating function of the positive Nicolas tail.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

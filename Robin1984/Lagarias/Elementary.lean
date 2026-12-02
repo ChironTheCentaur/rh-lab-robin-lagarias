@@ -1,6 +1,11 @@
-import Mathlib.NumberTheory.Harmonic.Bounds
-import Robin1984.Analytic.EulerLower
-import Robin1984.Lagarias.Definitions
+module
+
+public import Mathlib.NumberTheory.Harmonic.Bounds
+public import Robin1984.Analytic.EulerLower
+public import Robin1984.Lagarias.Definitions
+
+
+
 
 /-!
 ## Provenance
@@ -19,6 +24,8 @@ import Robin1984.Lagarias.Definitions
 This module formalizes the elementary analytic bridge from Robin's bound to
 Lagarias' harmonic-number expression.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

@@ -1,9 +1,15 @@
-import Mathlib.NumberTheory.Chebyshev
-import Robin1984.Analytic.FactorizationEulerReserve
-import Robin1984.ColossallyAbundant.LCMPrimeTowerBounds
-import Robin1984.Equivalence.OmegaScaleTransfer
-import Robin1984.Helpers.LCMPrimeSupport
-import Robin1984.NicolasLandau.NicolasFunction
+module
+
+public import PrimeNumberTheoremAnd.Consequences
+public import Mathlib.NumberTheory.Chebyshev
+public import Robin1984.Analytic.FactorizationEulerReserve
+public import Robin1984.ColossallyAbundant.LCMPrimeTowerBounds
+public import Robin1984.Equivalence.OmegaScaleTransfer
+public import Robin1984.Helpers.LCMPrimeSupport
+public import Robin1984.NicolasLandau.NicolasFunction
+
+
+
 
 /-!
 ## Provenance
@@ -22,6 +28,8 @@ The support is split by the actual `lcmUpto` exponent: deep primes pay the
 uniform reciprocal-frontier bound, while exponent-one primes pay the complete
 reciprocal-square tail.  No prime or tower layer is omitted.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

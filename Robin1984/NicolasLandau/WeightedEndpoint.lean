@@ -1,5 +1,10 @@
-import Robin1984.Equivalence.WeightedTailReweight
-import Robin1984.NicolasLandau.RobinWeightedIntegral
+module
+
+public import Robin1984.Equivalence.WeightedTailReweight
+public import Robin1984.NicolasLandau.RobinWeightedIntegral
+
+
+
 /-!
 ## Provenance
 
@@ -17,6 +22,8 @@ identity between Robin's second and first weights. After proving the derivative
 bounds and boundary behavior, the module transfers both the arithmetic
 integral and the zero kernel to the endpoint `n = 1`.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

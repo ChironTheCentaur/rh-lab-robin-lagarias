@@ -1,6 +1,11 @@
-import Robin1984.Equivalence.LargeHeightRobin
-import Robin1984.Finite.FiniteComplete
-import Robin1984.NicolasLandau.NicolasLandauRobinBridge
+module
+
+public import Robin1984.Equivalence.LargeHeightRobin
+public import Robin1984.Finite.FiniteComplete
+public import Robin1984.NicolasLandau.NicolasLandauRobinBridge
+
+
+
 /-!
 ## Provenance
 
@@ -16,6 +21,8 @@ import Robin1984.NicolasLandau.NicolasLandauRobinBridge
 The finite range is unconditional. RH -> Robin uses RH only for the analytic tail.
 Robin -> RH is the proved Nicolas-Landau oscillation argument.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

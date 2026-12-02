@@ -1,4 +1,9 @@
-import Robin1984.NicolasLandau.NicolasLandauPositiveTail
+module
+
+public import Robin1984.NicolasLandau.NicolasLandauPositiveTail
+
+
+
 
 /-!
 ## Provenance
@@ -16,6 +21,8 @@ Compatibility declarations expose the upstream-ready real-zeta nonvanishing
 argument under the project's historical names. The remaining declarations are
 specific to the Nicolas--Landau continuation developed by this project.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

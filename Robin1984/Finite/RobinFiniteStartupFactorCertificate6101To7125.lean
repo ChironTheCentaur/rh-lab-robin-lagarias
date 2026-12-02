@@ -1,4 +1,9 @@
-import Robin1984.Finite.RobinFiniteStartupFactorCertificate5077To6101
+module
+
+public import Robin1984.Finite.RobinFiniteStartupFactorCertificate5077To6101
+
+
+
 
 /-!
 ## Provenance
@@ -17,6 +22,8 @@ through 7124. The validity theorem checks the primality and coprimality data,
 reconstructs each integer, and proves the exact integer inequality
 `35 * sigma(n) <= 127 * n` throughout this half-open range.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

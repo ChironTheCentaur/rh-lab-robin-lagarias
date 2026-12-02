@@ -1,4 +1,9 @@
-import Robin1984.NicolasLandau.XiDivisorCriticalLine
+module
+
+public import Robin1984.NicolasLandau.XiDivisorCriticalLine
+
+
+
 
 /-!
 ## Provenance
@@ -15,6 +20,8 @@ import Robin1984.NicolasLandau.XiDivisorCriticalLine
 This module evaluates the complete xi divisor sum under RH.  Its index is the
 analytic divisor index, so every zero occurs with its proved multiplicity.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

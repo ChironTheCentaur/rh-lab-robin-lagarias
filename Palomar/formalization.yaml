@@ -1,0 +1,108 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Robin's (1984) and Lagarias's (2002) Arithmetic Equivalences to the Riemann Hypothesis
+  description: 'Complete unconditional Lean 4 / Mathlib formalization of the two classical sum-of-divisors
+    equivalences to the Riemann Hypothesis matching google-deepmind/formal-conjectures verbatim (FormalConjectures/Paper/RiemannHypothesisEquivalents.lean):
+    (1) Robin''s criterion (1984): RH ↔ ∀ n > 5040, σ(n) < e^γ n log log n; and (2) Lagarias''s criterion
+    (2002): RH ↔ ∀ n > 1, σ(n) < H_n + e^(H_n) log H_n. The proofs combine colossally abundant extremal
+    analysis, explicit Chebyshev/Mertens estimates, verified finite-range checks below 5040, and Robin''s oscillation argument for ¬RH using adapted
+    PrimeNumberTheoremAnd infrastructure.'
+  authors:
+  - Skyler Niedzielski
+  license: Apache-2.0
+  responsible_maintainers:
+  - Skyler Niedzielski
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11M26
+  - 11A25
+  - 11N37
+sources:
+- title: Grandes valeurs de la fonction somme des diviseurs et hypothèse de Riemann
+  authors:
+  - Guy Robin
+  type: paper
+  location: J. Math. Pures Appl. (9) 63(2) (1984), 187-213
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Proves RH ↔ σ(n) < e^γ n log log n for all n > 5040.
+- title: An elementary problem equivalent to the Riemann hypothesis
+  authors:
+  - Jeffrey C. Lagarias
+  type: paper
+  location: Amer. Math. Monthly 109(6) (2002), 534-543
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves RH ↔ σ(n) < H_n + e^(H_n) log H_n for all n > 1.
+- title: 'The Riemann Hypothesis: Past, Present and a Letter Through Time'
+  authors:
+  - Alain Connes
+  id: arXiv:2602.04022
+  type: paper
+  location: arXiv:2602.04022 (2026), §4
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Survey source for FormalConjectures/Paper/RiemannHypothesisEquivalents.lean.
+- title: PrimeNumberTheoremAnd
+  authors:
+  - Alex Kontorovich
+  - Terence Tao
+  type: repository
+  location: Adapted PrimeNumberTheoremAnd modules
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Supplies explicit analytic prime-number estimates and certified numerical inequalities.
+completeness:
+  scope: partial
+  note: Proves both arithmetic equivalences (robin_criterion and lagarias_criterion) unconditionally.
+    Li, Beurling–Nyman, and Weil criteria are formalized in a companion entry (rh-lab-rh-criteria); the
+    one-sided _rhs claims are not claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity agentic Lean 4 workflow
+    tool_setup: Human-directed AI proof-engineering workflow using Lean 4.35.0, Mathlib, verbatim statement-matching
+      audits against google-deepmind/formal-conjectures, and local axiom audits.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: local machine
+    prompting_notes: Formalized Robin's 1984 reduction through colossally abundant numbers and Mertens/Chebyshev
+      oscillation under ¬RH, and bridged Robin's inequality to Lagarias's harmonic-number criterion with
+      explicit finite-case checks for n ≤ 5040.
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents for proof search and Lean
+    formalization, with automated statement-fidelity and axiom checks.
+fidelity:
+  divergences: None relative to FormalConjectures/Paper/RiemannHypothesisEquivalents.lean; both equivalence
+    statements match verbatim.
+review:
+  status: self-assessed
+  reviewers:
+  - Skyler Niedzielski
+  notes: 'All target theorems were checked verbatim against google-deepmind/formal-conjectures, compiled
+    cleanly under Lean 4.35.0, and audited with #print axioms.'
+alignment:
+  namespace: RiemannHypothesis
+  statements:
+  - source: Robin (1984), sum-of-divisors equivalence to RH for n > 5040
+    lean: RiemannHypothesis.robin_criterion
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to LeanClassics.FCRH.RiemannHypothesis.robin_criterion.
+  - source: Lagarias (2002), harmonic-number equivalence to RH for n > 1
+    lean: RiemannHypothesis.lagarias_criterion
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to LeanClassics.FCRH.RiemannHypothesis.lagarias_criterion.
+acknowledgements: Built on Lean 4, Mathlib, problem statements from google-deepmind/formal-conjectures,
+  and adapted infrastructure from PrimeNumberTheoremAnd.

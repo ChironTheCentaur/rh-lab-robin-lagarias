@@ -1,4 +1,9 @@
-import Robin1984.Mathlib.Analysis.SpecialFunctions.Log.RatBounds
+module
+
+public import Robin1984.Mathlib.Analysis.SpecialFunctions.Log.RatBounds
+
+
+
 
 /-!
 ## Provenance
@@ -16,6 +21,8 @@ The generic atanh-series bounds are maintained in the Mathlib candidate layer.
 This module preserves the project API and proves the Robin-specific dyadic
 constants and brackets.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

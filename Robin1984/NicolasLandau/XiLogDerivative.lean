@@ -1,5 +1,10 @@
-import PrimeNumberTheoremAnd.IEANTN.HadamardLogDerivative
-import Robin1984.NicolasLandau.XiZeroConstant
+module
+
+public import PrimeNumberTheoremAnd.IEANTN.HadamardLogDerivative
+public import Robin1984.NicolasLandau.XiZeroConstant
+
+
+
 
 /-!
 ## Provenance
@@ -17,6 +22,8 @@ This module identifies Kadiri's completed zeta factor with Riemann's xi
 function in the half-plane `1 < re s`, then inserts the divisor-indexed
 Hadamard expansion.  The zero sum therefore retains analytic multiplicity.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 

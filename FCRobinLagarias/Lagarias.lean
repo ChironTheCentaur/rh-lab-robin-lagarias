@@ -1,8 +1,12 @@
-import LeanClassics.FCRHDefs
-import LeanClassics.RobinFinite
-import Robin1984.Equivalence.Equivalence
-import Robin1984.Lagarias.Forward
-import Robin1984.Lagarias.Reverse
+module
+
+public import LeanClassics.FCRHDefs
+public import LeanClassics.RobinFinite
+public import Robin1984.Equivalence.Equivalence
+public import Robin1984.Lagarias.Forward
+public import Robin1984.Lagarias.Reverse
+
+
 
 /-!
 # formal-conjectures' `lagarias_criterion`, proved for its exact statement
@@ -33,6 +37,8 @@ with the same rational certificates; the only changes are the names and the two 
 here are strict (`lagariasStrict_of_weak` gets strictness from `H(n) > log n + γ`; `lagariasStrict_of_exact` takes a
 strict `σ(n) < h + E·W`, which each certificate's final `norm_num` proves). `n` = 2, 3, 4, 5, 6, 8, 9, 10, 12, 16, 18, 20, 24, 30, 36, 48, 60, 72, 84, 120, 180, 240, 360, 720, 840, 2520, 5040.
 -/
+
+@[expose] public section
 
 open Real Finset LeanClassics.EulerGammaBounds LeanClassics.Robin LeanClassics.RobinCheck LeanClassics.RobinFinite
 open ArithmeticFunction (sigma)

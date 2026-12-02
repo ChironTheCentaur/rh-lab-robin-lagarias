@@ -1,5 +1,10 @@
-import Mathlib.NumberTheory.PrimeCounting
-import Robin1984.Analytic.PrimeReferenceSign
+module
+
+public import Mathlib.NumberTheory.PrimeCounting
+public import Robin1984.Analytic.PrimeReferenceSign
+
+
+
 
 /-!
 ## Provenance
@@ -16,6 +21,8 @@ import Robin1984.Analytic.PrimeReferenceSign
 The scalar cases below are summed over a full finite prime universe. No
 distribution estimate or CA support assumption is introduced.
 -/
+
+@[expose] public section
 
 namespace Robin1984
 
