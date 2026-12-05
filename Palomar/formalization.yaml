@@ -3,11 +3,16 @@ version: v0.4
 project:
   name: Robin's (1984) and Lagarias's (2002) Arithmetic Equivalences to the Riemann Hypothesis
   description: 'Complete unconditional Lean 4 / Mathlib formalization of the two classical sum-of-divisors
-    equivalences to the Riemann Hypothesis matching google-deepmind/formal-conjectures verbatim (FormalConjectures/Paper/RiemannHypothesisEquivalents.lean):
-    (1) Robin''s criterion (1984): RH ↔ ∀ n > 5040, σ(n) < e^γ n log log n; and (2) Lagarias''s criterion
-    (2002): RH ↔ ∀ n > 1, σ(n) < H_n + e^(H_n) log H_n. The proofs combine colossally abundant extremal
-    analysis, explicit Chebyshev/Mertens estimates, verified finite-range checks below 5040, and Robin''s oscillation argument for ¬RH using adapted
-    PrimeNumberTheoremAnd infrastructure.'
+    equivalences to the Riemann Hypothesis matching google-deepmind/formal-conjectures verbatim (FormalConjectures/Paper/RiemannHypothesisEquivalents.lean,
+    commit 9097e2f90e66d2f6244209cb1c07f7120d17ec53): (1) Robin''s criterion (1984): RH ↔ ∀ n > 5040,
+    σ(n) < e^γ n log log n; and (2) Lagarias''s criterion (2002): RH ↔ ∀ n > 1, σ(n) < H_n + e^(H_n) log
+    H_n (strict inequality). The core formalization of Robin''s criterion (both directions) and Lagarias''s
+    non-strict criterion is adapted from kimihiro64/Robin1984 (Apache-2.0, ported to Lean v4.35.0 under
+    Robin1984/, together with a subset of AlexKontorovich/PrimeNumberTheoremAnd under PrimeNumberTheoremAnd/).
+    This project contributes the Lean v4.35.0 port, the definitional bridge to Formal Conjectures''s exact
+    Robin statement, and the strict forward direction for Lagarias''s criterion (n > 1, including finite
+    range verification for 1 < n ≤ 5040 and strict-inequality transfer for n > 5040) in FCRobinLagarias/
+    and LeanClassics/.'
   authors:
   - Skyler Niedzielski
   license: Apache-2.0
@@ -43,18 +48,9 @@ sources:
   id: arXiv:2602.04022
   type: paper
   location: arXiv:2602.04022 (2026), §4
-  relationship: formalizes
+  relationship: background
   author_endorsement: not-contacted
-  note: Survey source for FormalConjectures/Paper/RiemannHypothesisEquivalents.lean.
-- title: PrimeNumberTheoremAnd
-  authors:
-  - Alex Kontorovich
-  - Terence Tao
-  type: repository
-  location: Adapted PrimeNumberTheoremAnd modules
-  relationship: adapts
-  author_endorsement: not-contacted
-  note: Supplies explicit analytic prime-number estimates and certified numerical inequalities.
+  note: Expository survey framing RH equivalences cited in FormalConjectures/Paper/RiemannHypothesisEquivalents.lean.
 completeness:
   scope: partial
   note: Proves both arithmetic equivalences (robin_criterion and lagarias_criterion) unconditionally.
@@ -76,21 +72,24 @@ automation:
       wall_time: not tracked
       spend_usd: subscription-based
       hardware: local machine
-    prompting_notes: Formalized Robin's 1984 reduction through colossally abundant numbers and Mertens/Chebyshev
-      oscillation under ¬RH, and bridged Robin's inequality to Lagarias's harmonic-number criterion with
-      explicit finite-case checks for n ≤ 5040.
+    prompting_notes: Ported kimihiro64/Robin1984 and the required subset of PrimeNumberTheoremAnd to Lean
+      v4.35.0, then authored FCRobinLagarias/ and LeanClassics/ to bridge Robin1984's native Robin equivalence
+      to Formal Conjectures's exact statement and to prove the strict inequality version of Lagarias's
+      criterion for all n > 1 (explicitly checking 1 < n ≤ 5040 and upgrading n > 5040 to strict inequality).
   spend_usd: subscription-based
-  notes: Directed and maintained by Skyler Niedzielski using AI coding agents for proof search and Lean
-    formalization, with automated statement-fidelity and axiom checks.
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents for the Lean v4.35.0 port
+    and the Formal Conjectures / strict Lagarias bridge in FCRobinLagarias/ and LeanClassics/, building
+    directly on kimihiro64/Robin1984 (which supplies the bulk of Robin's 1984 proof) and PrimeNumberTheoremAnd.
 fidelity:
-  divergences: None relative to FormalConjectures/Paper/RiemannHypothesisEquivalents.lean; both equivalence
-    statements match verbatim.
+  divergences: None relative to FormalConjectures/Paper/RiemannHypothesisEquivalents.lean at commit 9097e2f90e66d2f6244209cb1c07f7120d17ec53;
+    both equivalence statements match verbatim.
 review:
   status: self-assessed
   reviewers:
   - Skyler Niedzielski
-  notes: 'All target theorems were checked verbatim against google-deepmind/formal-conjectures, compiled
-    cleanly under Lean 4.35.0, and audited with #print axioms.'
+  notes: 'Both target theorems were checked verbatim against google-deepmind/formal-conjectures at commit
+    9097e2f90e66d2f6244209cb1c07f7120d17ec53, compiled cleanly under Lean 4.35.0, and audited with #print
+    axioms.'
 alignment:
   namespace: RiemannHypothesis
   statements:
@@ -104,5 +103,18 @@ alignment:
     module: Palomar.Solution
     status: proved
     note: Delegates to LeanClassics.FCRH.RiemannHypothesis.lagarias_criterion.
-acknowledgements: Built on Lean 4, Mathlib, problem statements from google-deepmind/formal-conjectures,
-  and adapted infrastructure from PrimeNumberTheoremAnd.
+acknowledgements: Built on Lean 4, Mathlib, kimihiro64/Robin1984 (Apache-2.0, which provides most of the
+  underlying Robin 1984 formalization), PrimeNumberTheoremAnd (Apache-2.0), and problem statements from
+  google-deepmind/formal-conjectures.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/Paper/RiemannHypothesisEquivalents.lean
+  relationship: builds-on
+  note: Reproduces `RiemannHypothesis.robin_criterion` and `RiemannHypothesis.lagarias_criterion` verbatim.
+- id: https://github.com/kimihiro64/Robin1984
+  relationship: adapts
+  note: Supplies the core formalization of both directions of Robin's criterion (`riemannHypothesis_iff_nativeRobinInequalityAll`)
+    and both directions of Lagarias's non-strict criterion (Apache-2.0, ported to Lean v4.35.0 under `Robin1984/`).
+- id: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd
+  relationship: adapts
+  note: Adapts a subset of PrimeNumberTheoremAnd (Apache-2.0, ported to Lean v4.35.0 under `PrimeNumberTheoremAnd/`)
+    required as analytic number theory infrastructure by `Robin1984/`.
