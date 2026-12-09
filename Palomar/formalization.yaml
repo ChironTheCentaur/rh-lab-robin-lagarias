@@ -66,8 +66,10 @@ automation:
     - Claude Opus
     - Gemini
     framework: Antigravity agentic Lean 4 workflow
-    tool_setup: Human-directed AI proof-engineering workflow using Lean 4.35.0, Mathlib, verbatim statement-matching
-      audits against google-deepmind/formal-conjectures, and local axiom audits.
+    tool_setup: >-
+      Human-directed AI proof-engineering workflow using Lean 4.35.0, Mathlib, local build and
+      `#print axioms` checks (`check.py` and `AxiomAudit.lean`), and historical statement-fidelity checks
+      against google-deepmind/formal-conjectures (run at standalone v0.1.0 commit dc12df6aaf).
     cost:
       wall_time: not tracked
       spend_usd: subscription-based
@@ -87,9 +89,10 @@ review:
   status: self-assessed
   reviewers:
   - Skyler Niedzielski
-  notes: 'Both target theorems were checked verbatim against google-deepmind/formal-conjectures at commit
-    9097e2f90e66d2f6244209cb1c07f7120d17ec53, compiled cleanly under Lean 4.35.0, and audited with #print
-    axioms.'
+  notes: 'Both target theorem statements were checked verbatim against google-deepmind/formal-conjectures
+    at commit 9097e2f90e66d2f6244209cb1c07f7120d17ec53 (with the historical negative-control and fidelity
+    suite executed at standalone v0.1.0 commit dc12df6aaf). At this submitted revision, `check.py` verifies
+    `MANIFEST.sha256`, compiles the package under Lean 4.35.0, and runs `AxiomAudit.lean` (`#print axioms`).'
 alignment:
   namespace: RiemannHypothesis
   statements:

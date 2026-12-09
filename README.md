@@ -1,6 +1,6 @@
 # Robin's and Lagarias' criteria for the Riemann hypothesis in Lean 4, formal-conjectures' exact statements
 
-Author: Sky ([@ChironTheCentaur](https://github.com/ChironTheCentaur)). Standalone package, 2026-11-27.
+Author: Sky ([@ChironTheCentaur](https://github.com/ChironTheCentaur)). Standalone package, 2026-11-27 (Palomar packaging updated 2026-12-09).
 
 > **AI disclosure.** The Lean in `FCRobinLagarias/` and `LeanClassics/` and this package were written with AI
 > assistance (Claude, by Anthropic), under the author's direction. The results are listed only because the Lean kernel
@@ -16,7 +16,7 @@ Author: Sky ([@ChironTheCentaur](https://github.com/ChironTheCentaur)). Standalo
 
 ## The theorems
 
-google-deepmind/formal-conjectures `FormalConjectures/Paper/RiemannHypothesisEquivalents.lean` (commit `9097e2f9`,
+`google-deepmind/formal-conjectures` `FormalConjectures/Paper/RiemannHypothesisEquivalents.lean` (commit `9097e2f9`,
 unchanged at `ea8e3e19`; category research solved, proof `sorry`), token for token:
 
 ```lean
@@ -24,9 +24,10 @@ theorem robin_criterion :
     RiemannHypothesis ↔ ∀ n > 5040, σ 1 n < (exp eulerMascheroniConstant) * n * log (log n)
 ```
 
-and `lagarias_criterion`: RH ↔ ∀ n > 1, σ 1 n < H n + exp (H n) · log (H n), strict, as formal-conjectures states it
+and `lagarias_criterion`: `RH ↔ ∀ n > 1, σ 1 n < H n + exp (H n) · log (H n)`, strict, as formal-conjectures states it
 (`FCRobinLagarias/Lagarias.lean`). Lean names: `LeanClassics.FCRH.RiemannHypothesis.robin_criterion` and
-`LeanClassics.FCRH.RiemannHypothesis.lagarias_criterion`. `RiemannHypothesis` is Mathlib's.
+`LeanClassics.FCRH.RiemannHypothesis.lagarias_criterion` (re-exported in `Palomar/Solution.lean` as
+`RiemannHypothesis.robin_criterion` and `RiemannHypothesis.lagarias_criterion`). `RiemannHypothesis` is Mathlib's.
 
 The other criteria in the same file (Li, Beurling–Nyman, Weil) are in the sister package
 [rh-lab-rh-criteria](https://github.com/ChironTheCentaur/rh-lab-rh-criteria).
@@ -45,36 +46,45 @@ only); a miss is not proof of absence.
 
 ## What is in the package
 
-The import closure of the two results, 264 modules (86324 lines of Lean) under their original module names:
-`Robin1984/` (kimihiro64/Robin1984) and `PrimeNumberTheoremAnd/` (a subset of PrimeNumberTheoremAnd), both Apache-2.0,
-ported to Lean v4.35.0. Some modules in those subsets contain `sorry` in declarations that the two results do not use.
-The axiom audit below is what shows that the results do not depend on them. Mathlib (pinned at `56a005855ea17e0b0958f73ec801ae140b0a1679`),
-LeanCert and LeanArchitect are fetched at build time. Source commit: `57d9b7452bbc61154dc8d00a3f839fa0d360ad0a`.
+The import closure of the two results plus the Palomar entrypoints and axiom audit (`264` `.lean` files, `86,070` lines):
+`Robin1984/` (`kimihiro64/Robin1984`) and `PrimeNumberTheoremAnd/` (a subset of `PrimeNumberTheoremAnd`), both Apache-2.0,
+ported to Lean v4.35.0. Some modules in those subsets contain `sorry` in declarations that the two results do not use;
+the axiom audit below shows that the proved results do not depend on them.
+
+**Build dependencies (exact `lakefile.toml` / `lake-manifest.json` at this revision):**
+Only `mathlib` (pinned at `56a005855ea17e0b0958f73ec801ae140b0a1679`) and `LeanArchitect` (pinned at
+`9f3bb53916b9d6fa05b7777389e1844f82b1c9a6`), together with their standard transitive Lake dependencies recorded in
+`lake-manifest.json`, are fetched at build time. There is no `LeanCert` dependency in this revision.
+
+**Historical provenance:** The initial standalone v0.1.0 snapshot (`dc12df6aaf` of this repository) was originally
+extracted from historical `rh-lab` monorepo commit `57d9b7452bbc61154dc8d00a3f839fa0d360ad0a`; subsequent commits in this
+repository packaged the proofs for Palomar Registry (`Palomar/Challenge.lean`, `Palomar/Solution.lean`,
+`Palomar/comparator.json`, `Palomar/formalization.yaml`) and removed unused dependencies and intentionally failing
+negative-control files.
 
 ## Verify it
+
+At this submitted revision:
 
 ```
 python3 check.py
 ```
 
-It runs `lake exe cache get` and `lake build` (every module), then:
+It verifies every file listed in `MANIFEST.sha256` against the shipped bytes, runs `lake exe cache get` and
+`lake build` (every module in the build closure), and runs `lake env lean AxiomAudit.lean`:
 
-* `AxiomAudit.lean`: 2 `#print axioms` lines. PASS needs every one to report only standard axioms, and the set
-  of reported names to equal the set listed.
-* `PlantedSorry.lean`: a planted `sorry` that the audit must report as `sorryAx`, so the audit is shown able to fail.
-* `controls/FCRobinPlant.lean`, `controls/FCLagariasPlant.lean`: 12 false variants (cutoff 5039, `≤` for `<`, e^γ or
-  exp dropped, a log dropped, σ 0 for σ 1, `False ↔`, n > 0) that must fail at exactly the expected lines, beside true
-  restatements, which must be accepted.
-* `MANIFEST.sha256`: every checked file hashes to the shipped bytes.
+* `AxiomAudit.lean`: 2 `#print axioms` lines matching `AUDIT.txt`. PASS requires every listed declaration to report only
+  standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and the set of reported names to equal the set listed.
+* `MANIFEST.sha256`: every shipped Lean source, audit, and Lake manifest/toolchain file hashes to the committed bytes.
 
 It writes `CHECK_RESULT.json` and exits 0 only on PASS.
 
-Statement fidelity:
+### Historical negative-control & statement-fidelity checks
 
-```
-python3 -I controls/fc_criteria_fidelity.py              # against the pinned copy (its sha256 is checked)
-python3 -I controls/fc_criteria_fidelity.py --selftest   # every planted mutation must be caught
-git clone https://github.com/google-deepmind/formal-conjectures FC
-git -C FC checkout ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8
-python3 -I controls/fc_criteria_fidelity.py --fc FC/FormalConjectures/Paper/RiemannHypothesisEquivalents.lean
-```
+The earlier planted-`sorry` test (`PlantedSorry.lean`), negative-control mutation suite (`controls/FCRobinPlant.lean`,
+`controls/FCLagariasPlant.lean`), and standalone fidelity script (`controls/fc_criteria_fidelity.py` against
+`controls/fc_pin/RiemannHypothesisEquivalents@9097e2f9.lean`) were executed at the historical pre-Palomar standalone
+v0.1.0 commit `dc12df6aaf` of this repository. Those intentionally failing Lean control files were removed when packaging
+this repository for Palomar Registry so the submitted tree contains no planted `sorry` or broken control modules; in this
+revision, statement comparison against the challenge declarations is mechanically checked via `Palomar/comparator.json`
+and `Palomar/Challenge.lean`.
